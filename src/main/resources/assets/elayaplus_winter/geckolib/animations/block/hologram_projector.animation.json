@@ -1,0 +1,126 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hologram_projector.idle": {
+      "loop": true,
+      "animation_length": 4.0,
+      "bones": {
+        "holo_star": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.0": [
+              0,
+              360,
+              0
+            ]
+          },
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "2.0": [
+              0,
+              1.0,
+              0
+            ],
+            "4.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "ring_outer": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.0": [
+              0,
+              -360,
+              0
+            ]
+          }
+        },
+        "ring_inner": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.0": [
+              0,
+              360,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.hologram_projector.pulse": {
+      "loop": false,
+      "animation_length": 1.6,
+      "bones": {
+        "holo_star": {
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "0.45": [
+              1.35,
+              1.35,
+              1.35
+            ],
+            "1.0": [
+              0.94,
+              0.94,
+              0.94
+            ],
+            "1.6": [
+              1,
+              1,
+              1
+            ]
+          },
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.6": [
+              0,
+              360,
+              0
+            ]
+          }
+        },
+        "ring_outer": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.6": [
+              0,
+              -360,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

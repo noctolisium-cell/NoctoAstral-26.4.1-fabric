@@ -1,0 +1,70 @@
+package com.noctolisium.noctostarsiege.blocks;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
+/**
+ * BlockEntity Новогоднего носка (Модуль 09): 1 слот тайного подарка, владелец и имя дарителя.
+ */
+public class ChristmasStockingBlockEntity extends BlockEntity {
+    private ItemStack storedItem = ItemStack.EMPTY;
+    private String ownerUuid = "";
+    private String senderName = "";
+
+    public ChristmasStockingBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.CHRISTMAS_STOCKING, pos, state);
+    }
+
+    public ItemStack getStoredItem() {
+        return storedItem;
+    }
+
+    public void setStoredItem(ItemStack stack, String senderName) {
+        this.storedItem = stack.copy();
+        this.senderName = senderName == null ? "" : senderName;
+        setChanged();
+    }
+
+    public ItemStack takeStoredItem() {
+        ItemStack out = this.storedItem.copy();
+        this.storedItem = ItemStack.EMPTY;
+        this.senderName = "";
+        setChanged();
+        return out;
+    }
+
+    public String getOwnerUuid() {
+        return ownerUuid;
+    }
+
+    public void setOwnerUuid(String ownerUuid) {
+        this.ownerUuid = ownerUuid == null ? "" : ownerUuid;
+        setChanged();
+    }
+
+    public String getSenderName() {
+        return senderName;
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.ownerUuid = input.getStringOr("owner_uuid", "");
+        this.senderName = input.getStringOr("sender_name", "");
+        this.storedItem = input.read("gift_item", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putString("owner_uuid", ownerUuid);
+        output.putString("sender_name", senderName);
+        if (!storedItem.isEmpty()) {
+            output.store("gift_item", ItemStack.CODEC, storedItem);
+        }
+    }
+}

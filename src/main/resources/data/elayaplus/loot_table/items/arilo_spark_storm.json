@@ -1,0 +1,150 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_model": "elayaplus:arilo_spark_storm",
+              "minecraft:max_stack_size": 1,
+              "minecraft:rarity": "epic",
+              "minecraft:unbreakable": {},
+              "minecraft:damage_resistant": {
+                "types": "#elayaplus:artifact_immune"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:custom_name": [
+                {
+                  "text": "✦ ",
+                  "color": "#48F5EC",
+                  "italic": false
+                },
+                {
+                  "text": "Искра Арилы: ",
+                  "color": "#FFC618",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Гроза",
+                  "color": "#60D5FF",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": " ✦",
+                  "color": "#48F5EC",
+                  "italic": false
+                }
+              ],
+              "minecraft:lore": [
+                {
+                  "text": "Третья из Четырёх Искр. Хранит первый раскат неба.",
+                  "color": "#8CAEB4",
+                  "italic": true
+                },
+                {
+                  "text": ""
+                },
+                {
+                  "text": "Пассивно — Статика и Громоотвод:",
+                  "color": "#FFD858",
+                  "italic": false
+                },
+                {
+                  "text": " • Движение, прыжки и высота копят Статику (0–100%)",
+                  "color": "#FFF8D6",
+                  "italic": false
+                },
+                {
+                  "text": " • Полный иммунитет к падению и молниям (+рывок от разрядов)",
+                  "color": "#FFF8D6",
+                  "italic": false
+                },
+                {
+                  "text": "Shift в воздухе — Воздушный шаг (до 2 раз):",
+                  "color": "#68E8FF",
+                  "italic": false
+                },
+                {
+                  "text": " • Вихревой двойной прыжок (на 100% Статики 1-й бесплатен)",
+                  "color": "#D6F7FF",
+                  "italic": false
+                },
+                {
+                  "text": "ПКМ (3 заряда) — Копьё молнии / Грозовой фронт:",
+                  "color": "#B888FF",
+                  "italic": false
+                },
+                {
+                  "text": " • Мгновенный разряд до 20 бл. (под ноги — взрывной подброс)",
+                  "color": "#E8D8FF",
+                  "italic": false
+                },
+                {
+                  "text": " • При 100% Статики: штормовой каскад и цепь по промокшим",
+                  "color": "#E8D8FF",
+                  "italic": false
+                },
+                {
+                  "text": "Атака в падении — Разряд с неба:",
+                  "color": "#60D5FF",
+                  "italic": false
+                },
+                {
+                  "text": " • Срывает Статику в цепную молнию на 5 врагов",
+                  "color": "#D6F7FF",
+                  "italic": false
+                }
+              ],
+              "minecraft:custom_data": {
+                "elayaplus_item": "arilo_spark_storm"
+              },
+              "minecraft:consumable": {
+                "consume_seconds": 999999.0,
+                "animation": "bow",
+                "sound": "minecraft:entity.breeze.idle_air",
+                "has_consume_particles": false
+              },
+              "minecraft:attribute_modifiers": [
+                {
+                  "type": "minecraft:movement_speed",
+                  "id": "elayaplus:storm_spd_off",
+                  "amount": 0.2,
+                  "operation": "add_multiplied_base",
+                  "slot": "offhand"
+                },
+                {
+                  "type": "minecraft:movement_speed",
+                  "id": "elayaplus:storm_spd_main",
+                  "amount": 0.15,
+                  "operation": "add_multiplied_base",
+                  "slot": "mainhand"
+                },
+                {
+                  "type": "minecraft:safe_fall_distance",
+                  "id": "elayaplus:storm_fall_off",
+                  "amount": 1000.0,
+                  "operation": "add_value",
+                  "slot": "offhand"
+                },
+                {
+                  "type": "minecraft:safe_fall_distance",
+                  "id": "elayaplus:storm_fall_main",
+                  "amount": 1000.0,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

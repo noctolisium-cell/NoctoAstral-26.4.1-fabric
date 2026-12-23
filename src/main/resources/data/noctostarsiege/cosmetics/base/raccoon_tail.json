@@ -1,0 +1,62 @@
+{
+  "id": "noctostarsiege:raccoon_tail",
+  "display_name_key": "cosmetic.noctostarsiege.raccoon_tail.name",
+  "lore_key": "cosmetic.noctostarsiege.raccoon_tail.lore",
+  "slot": "TAIL",
+  "conflicts_with": [],
+  "rarity": "fragment_talisman",
+  "collection": "base",
+  "season_lock": null,
+  "obtain_method": "crate_base",
+  "obtain_hint_key": "cosmetic.noctostarsiege.hint.crate_base",
+  "hide_when_helmet_equipped": false,
+  "model": {
+    "geo": "noctostarsiege:geo/cosmetics/base/raccoon_tail.geo.json",
+    "animation": "noctostarsiege:animations/cosmetics/base/raccoon_tail.animation.json",
+    "emissive": false,
+    "translucent": false,
+    "anchor_bone": "pelvis",
+    "offset": [
+      0.0,
+      0.0,
+      0.12
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": 1.0,
+    "animation_states": {
+      "idle": "animation.raccoon_tail.idle",
+      "walk": "animation.raccoon_tail.walk",
+      "sprint": "animation.raccoon_tail.sprint",
+      "jump": "animation.raccoon_tail.jump",
+      "sneak": "animation.raccoon_tail.sneak"
+    }
+  },
+  "variants": [
+    {
+      "id": "classic_gray",
+      "name_key": "cosmetic.noctostarsiege.variant.classic_gray",
+      "texture": "noctostarsiege:textures/cosmetics/base/raccoon_tail_classic.png",
+      "preview_hex": "#7D848B",
+      "unlocked_by_default": true
+    },
+    {
+      "id": "snow_raccoon",
+      "name_key": "cosmetic.noctostarsiege.variant.snow_raccoon",
+      "texture": "noctostarsiege:textures/cosmetics/base/raccoon_tail_snow.png",
+      "preview_hex": "#E6EEF5",
+      "unlocked_by_default": false
+    },
+    {
+      "id": "ginger_raccoon",
+      "name_key": "cosmetic.noctostarsiege.variant.ginger_raccoon",
+      "texture": "noctostarsiege:textures/cosmetics/base/raccoon_tail_ginger.png",
+      "preview_hex": "#C96E3B",
+      "unlocked_by_default": false
+    }
+  ],
+  "particles": null
+}

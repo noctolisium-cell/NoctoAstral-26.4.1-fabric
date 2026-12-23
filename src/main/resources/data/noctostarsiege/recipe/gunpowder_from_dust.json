@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "noctostarsiege:coal_dust",
+    "noctostarsiege:sulfur_dust",
+    "noctostarsiege:sulfur_dust"
+  ],
+  "result": {
+    "id": "minecraft:gunpowder",
+    "count": 2
+  }
+}

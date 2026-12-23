@@ -1,0 +1,226 @@
+{
+  "yarilo_dash1": {
+    "sounds": [
+      "elayaplus:yarilo_dash1"
+    ]
+  },
+  "yarilo_overheat": {
+    "sounds": [
+      "elayaplus:yarilo_overheat"
+    ]
+  },
+  "yarilo_slash": {
+    "sounds": [
+      "elayaplus:yarilo_slash"
+    ]
+  },
+  "yarilo_trail": {
+    "sounds": [
+      "elayaplus:yarilo_trail"
+    ]
+  },
+  "tide_heart_cast": {
+    "subtitle": "subtitles.elayaplus.tide_heart_cast",
+    "sounds": [
+      {
+        "name": "elayaplus:artifact/tide_heart_cast",
+        "stream": false
+      }
+    ]
+  },
+  "tide_heart_implode": {
+    "subtitle": "subtitles.elayaplus.tide_heart_implode",
+    "sounds": [
+      {
+        "name": "elayaplus:artifact/tide_heart_implode",
+        "stream": false
+      }
+    ]
+  },
+  "tide_cradle_open": {
+    "subtitle": "subtitles.elayaplus.tide_cradle_open",
+    "sounds": [
+      {
+        "name": "elayaplus:artifact/tide_cradle_open",
+        "stream": false
+      }
+    ]
+  },
+  "tide_cradle_close": {
+    "subtitle": "subtitles.elayaplus.tide_cradle_close",
+    "sounds": [
+      {
+        "name": "elayaplus:artifact/tide_cradle_close",
+        "stream": false
+      }
+    ]
+  },
+  "tide_pulse_hit": {
+    "subtitle": "subtitles.elayaplus.tide_pulse_hit",
+    "sounds": [
+      {
+        "name": "elayaplus:artifact/tide_pulse_hit",
+        "stream": false
+      }
+    ]
+  },
+  "lore_cross_ambient": {
+    "subtitle": "subtitles.elayaplus.lore_cross_ambient",
+    "sounds": [
+      {
+        "name": "elayaplus:lore/lore_cross_ambient",
+        "volume": 0.75,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "lore_holo_hum": {
+    "subtitle": "subtitles.elayaplus.lore_holo_hum",
+    "sounds": [
+      {
+        "name": "elayaplus:lore/lore_holo_hum",
+        "volume": 0.65
+      }
+    ]
+  },
+  "lore_archive_click": {
+    "subtitle": "subtitles.elayaplus.lore_archive_click",
+    "sounds": [
+      {
+        "name": "elayaplus:lore/lore_archive_click",
+        "volume": 0.85
+      }
+    ]
+  },
+  "lore_signal_cut": {
+    "subtitle": "subtitles.elayaplus.lore_signal_cut",
+    "sounds": [
+      {
+        "name": "elayaplus:lore/lore_signal_cut",
+        "volume": 0.9
+      }
+    ]
+  },
+  "lore_water_echo": {
+    "subtitle": "subtitles.elayaplus.lore_water_echo",
+    "sounds": [
+      {
+        "name": "elayaplus:lore/lore_water_echo",
+        "volume": 0.85
+      }
+    ]
+  },
+  "lore_rift_whisper": {
+    "subtitle": "subtitles.elayaplus.lore_rift_whisper",
+    "sounds": [
+      {
+        "name": "elayaplus:lore/lore_rift_whisper",
+        "volume": 0.8
+      }
+    ]
+  },
+  "lore_spark_chime": {
+    "subtitle": "subtitles.elayaplus.lore_spark_chime",
+    "sounds": [
+      {
+        "name": "elayaplus:lore/lore_spark_chime",
+        "volume": 0.8
+      }
+    ]
+  },
+  "judgment_orbital_full": {
+    "subtitle": "subtitles.elayaplus.judgment_orbital_full",
+    "sounds": [
+      {
+        "name": "elayaplus:judgment/judgment_orbital_full",
+        "volume": 1.0,
+        "attenuation_distance": 128,
+        "stream": true
+      }
+    ]
+  },
+  "judgment_aperture_open": {
+    "subtitle": "subtitles.elayaplus.judgment_aperture_open",
+    "sounds": [
+      {
+        "name": "elayaplus:judgment/judgment_aperture_open",
+        "volume": 1.0,
+        "attenuation_distance": 256,
+        "stream": false
+      }
+    ]
+  },
+  "judgment_charge_buildup": {
+    "subtitle": "subtitles.elayaplus.judgment_charge_buildup",
+    "sounds": [
+      {
+        "name": "elayaplus:judgment/judgment_charge_buildup",
+        "volume": 1.0,
+        "attenuation_distance": 256,
+        "stream": false
+      }
+    ]
+  },
+  "judgment_laser_fire": {
+    "subtitle": "subtitles.elayaplus.judgment_laser_fire",
+    "sounds": [
+      {
+        "name": "elayaplus:judgment/judgment_laser_fire",
+        "volume": 1.0,
+        "attenuation_distance": 256,
+        "stream": false
+      }
+    ]
+  },
+  "judgment_explosion_global": {
+    "subtitle": "subtitles.elayaplus.judgment_explosion_global",
+    "sounds": [
+      {
+        "name": "elayaplus:judgment/judgment_explosion_global",
+        "volume": 1.0,
+        "attenuation_distance": 256,
+        "stream": false
+      }
+    ]
+  },
+  "spark_flame_hit": {
+    "subtitle": "subtitles.elayaplus.spark_flame_hit",
+    "sounds": [
+      {
+        "name": "elayaplus:yarilo_slash",
+        "volume": 0.9,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "spark_flame_dash": {
+    "subtitle": "subtitles.elayaplus.spark_flame_dash",
+    "sounds": [
+      {
+        "name": "elayaplus:yarilo_dash1",
+        "volume": 1.0,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "spark_flame_supernova": {
+    "subtitle": "subtitles.elayaplus.spark_flame_supernova",
+    "sounds": [
+      {
+        "name": "elayaplus:yarilo_overheat",
+        "volume": 1.1,
+        "pitch": 0.92
+      }
+    ]
+  },
+  "spark_flame_max_heat": {
+    "subtitle": "subtitles.elayaplus.spark_flame_max_heat",
+    "sounds": [
+      {
+        "name": "elayaplus:lore/lore_spark_chime",
+        "volume": 0.95,
+        "pitch": 1.2
+      }
+    ]
+  }
+}

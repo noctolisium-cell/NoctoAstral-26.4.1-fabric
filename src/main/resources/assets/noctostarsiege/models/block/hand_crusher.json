@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "noctostarsiege:block/hand_crusher_top",
+    "front": "noctostarsiege:block/hand_crusher_front",
+    "side": "noctostarsiege:block/hand_crusher_side",
+    "bottom": "noctostarsiege:block/hand_crusher_bottom"
+  }
+}

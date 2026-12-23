@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "elayaplus_winter:block/hologram_projector"
+  }
+}

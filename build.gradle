@@ -1,0 +1,126 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+    id 'maven-publish'
+}
+
+def currentVersion = project.mod_version.toString().trim()
+def isBuildTask = gradle.startParameter.taskNames.any { name ->
+    def shortName = name.contains(':') ? name.substring(name.lastIndexOf(':') + 1) : name
+    shortName in ['build', 'jar', 'assemble']
+}
+
+if (isBuildTask && !project.hasProperty('noBump')) {
+    def parts = currentVersion.split('\\.')
+    if (parts.length == 3 && parts.every { it.isInteger() }) {
+        int major = parts[0].toInteger()
+        int minor = parts[1].toInteger()
+        int patch = parts[2].toInteger()
+
+        def bumpMode = project.findProperty('bump')?.toString()?.toLowerCase() ?: 'patch'
+        switch (bumpMode) {
+            case 'major':
+                major++
+                minor = 0
+                patch = 0
+                break
+            case 'minor':
+                minor++
+                patch = 0
+                break
+            default:
+                patch++
+                if (patch >= 10) {
+                    patch = 0
+                    minor++
+                    if (minor >= 10) {
+                        minor = 0
+                        major++
+                    }
+                }
+                break
+        }
+
+        def nextVersion = "${major}.${minor}.${patch}"
+        def propsFile = file("gradle.properties")
+        def propsText = propsFile.getText("UTF-8")
+        def updatedText = propsText.replaceFirst(/(?m)^mod_version=.*$/, "mod_version=${nextVersion}")
+        if (updatedText != propsText) {
+            propsFile.write(updatedText, "UTF-8")
+        }
+        currentVersion = nextVersion
+        logger.lifecycle("Auto-bumped mod_version -> ${currentVersion}")
+    }
+}
+
+version = currentVersion
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven {
+        name = "Xander Maven"
+        url = "https://maven.isxander.dev/releases"
+    }
+    maven {
+        name = "Ladysnake Mods"
+        url = "https://maven.ladysnake.org/releases"
+    }
+    maven {
+        name = "SmartBrainLib"
+        url = "https://dl.cloudsmith.io/public/tslat/sbl/maven/"
+    }
+    maven {
+        name = "Nucleoid"
+        url = "https://maven.nucleoid.xyz/"
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
+    implementation "org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}"
+    implementation "org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
+    implementation "org.ladysnake.cardinal-components-api:cardinal-components-level:${project.cca_version}"
+    implementation files("libs/geckolib-fabric-26.4.1-5.6.jar")
+    implementation "net.tslat:smartbrainlib-fabric-${project.minecraft_version}:${project.sbl_version}"
+    implementation include("eu.pb4:placeholder-api:${project.placeholder_api_version}")
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version", project.minecraft_version
+    inputs.property "loader_version", project.loader_version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+               "minecraft_version": project.minecraft_version,
+               "loader_version": project.loader_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    it.options.release = 25
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    archiveFileName = "${project.archives_base_name}_${project.minecraft_version}_${project.version}.jar"
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+tasks.named("sourcesJar") {
+    archiveFileName = "${project.archives_base_name}_${project.minecraft_version}_${project.version}-sources.jar"
+}

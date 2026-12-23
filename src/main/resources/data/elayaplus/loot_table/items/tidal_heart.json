@@ -1,0 +1,199 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:heart_of_the_sea",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_model": "elayaplus:tidal_heart",
+              "minecraft:max_stack_size": 1,
+              "minecraft:rarity": "epic",
+              "minecraft:unbreakable": {},
+              "minecraft:damage_resistant": {
+                "types": "#elayaplus:artifact_immune"
+              },
+              "minecraft:enchantment_glint_override": true,
+              "minecraft:custom_name": [
+                {
+                  "text": "✦ ",
+                  "color": "#5CE1E6",
+                  "italic": false
+                },
+                {
+                  "text": "Сердце ",
+                  "color": "#5CE1E6",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": "Прилива",
+                  "color": "#B9FFFA",
+                  "bold": true,
+                  "italic": false
+                },
+                {
+                  "text": " ✦",
+                  "color": "#5CE1E6",
+                  "italic": false
+                }
+              ],
+              "minecraft:lore": [
+                {
+                  "text": "Запечатанная в кольцах капля тихой глубины.",
+                  "color": "#7AB8CC",
+                  "italic": true
+                },
+                {
+                  "text": "Она ещё спит — но вода уже слушает её ритм.",
+                  "color": "#7AB8CC",
+                  "italic": true
+                },
+                {
+                  "text": ""
+                },
+                {
+                  "text": "Пассивно — Память Течения:",
+                  "color": "#5CE1E6",
+                  "italic": false
+                },
+                {
+                  "text": "• +10% скорости, дыхание и лёгкость в воде",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": "• Каждая 3-я атака: импульс глубины (+3 урона и замедление)",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": "• В воде и под дождём перезарядка умений -25%",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": ""
+                },
+                {
+                  "text": "ПКМ (КД 8с) — Катящийся Водоворот:",
+                  "color": "#5CE1E6",
+                  "italic": false
+                },
+                {
+                  "text": "• Запускает вращающийся водяной шар (катит и огибает рельеф)",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": "• Засасывает мобов внутрь себя, тащит их и гасит снаряды",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": "• В конце пути схлопывается с гейзером воды",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": ""
+                },
+                {
+                  "text": "Shift + ПКМ — Нырок в Течение:",
+                  "color": "#5CE1E6",
+                  "italic": false
+                },
+                {
+                  "text": "• Если шар катится — мгновенно переливает тебя внутрь него",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": "  с выныриванием (12 урона сквозь броню, подброс и подхил)",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": "• Если шара нет (КД 10с): на 2с уходишь в невидимый быстрый",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": "  водный поток со следом пузырьков и всплеском при выходе",
+                  "color": "#B9FFFA",
+                  "italic": false
+                },
+                {
+                  "text": ""
+                },
+                {
+                  "text": "Отголосок Прилива · I ступень",
+                  "color": "#5A7A82",
+                  "italic": false
+                }
+              ],
+              "minecraft:custom_data": {
+                "elayaplus_item": "tidal_heart",
+                "tidal_v2": 4
+              },
+              "minecraft:consumable": {
+                "consume_seconds": 999999.0,
+                "animation": "spyglass",
+                "sound": "minecraft:block.bubble_column.bubble_pop",
+                "has_consume_particles": false
+              },
+              "minecraft:attribute_modifiers": [
+                {
+                  "type": "minecraft:attack_damage",
+                  "id": "elayaplus:tidal_damage",
+                  "amount": 9.0,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "type": "minecraft:entity_interaction_range",
+                  "id": "elayaplus:tidal_reach",
+                  "amount": 1.0,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "type": "minecraft:movement_speed",
+                  "id": "elayaplus:tidal_speed",
+                  "amount": 0.1,
+                  "operation": "add_multiplied_base",
+                  "slot": "hand"
+                },
+                {
+                  "type": "minecraft:water_movement_efficiency",
+                  "id": "elayaplus:tidal_swim",
+                  "amount": 0.85,
+                  "operation": "add_value",
+                  "slot": "hand"
+                },
+                {
+                  "type": "minecraft:oxygen_bonus",
+                  "id": "elayaplus:tidal_oxygen",
+                  "amount": 12.0,
+                  "operation": "add_value",
+                  "slot": "hand"
+                },
+                {
+                  "type": "minecraft:submerged_mining_speed",
+                  "id": "elayaplus:tidal_mining",
+                  "amount": 0.85,
+                  "operation": "add_value",
+                  "slot": "hand"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

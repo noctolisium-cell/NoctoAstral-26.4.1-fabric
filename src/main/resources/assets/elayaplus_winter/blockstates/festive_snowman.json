@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "elayaplus_winter:block/festive_snowman"
+    },
+    "facing=east": {
+      "model": "elayaplus_winter:block/festive_snowman",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "elayaplus_winter:block/festive_snowman",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "elayaplus_winter:block/festive_snowman",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "elayaplus_winter:item/year_shard_echo",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:paper",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "elayaplus_winter:gift_box",
+    "count": 1
+  }
+}

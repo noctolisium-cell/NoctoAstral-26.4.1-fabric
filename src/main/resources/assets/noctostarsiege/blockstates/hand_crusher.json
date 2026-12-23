@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "noctostarsiege:block/hand_crusher" },
+    "facing=east":  { "model": "noctostarsiege:block/hand_crusher", "y": 90 },
+    "facing=south": { "model": "noctostarsiege:block/hand_crusher", "y": 180 },
+    "facing=west":  { "model": "noctostarsiege:block/hand_crusher", "y": 270 }
+  }
+}

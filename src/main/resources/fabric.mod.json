@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "noctostarsiege",
+  "provides": [
+    "epicsiege",
+    "elayaplus",
+    "elayaplus_winter"
+  ],
+  "version": "${version}",
+  "name": "NoctoStarSiege",
+  "description": "World gameplay adjustments, ElayaPlus artifacts & Winter Overhaul.",
+  "authors": [
+    "Noctolisium Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/noctolisium-cell",
+    "sources": "https://github.com/noctolisium-cell",
+    "email": "noctolisium@gmail.com"
+  },
+  "license": "Noctolisium Ecosystem License (NEL)",
+  "icon": "assets/noctostarsiege/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.noctolisium.noctostarsiege.core.NoctoStarSiegeMod"
+    ],
+    "client": [
+      "com.noctolisium.noctostarsiege.client.NoctoStarSiegeClient"
+    ],
+    "cardinal-components": [
+      "com.noctolisium.noctostarsiege.core.ModComponents"
+    ]
+  },
+  "custom": {
+    "cardinal-components": [
+      "noctostarsiege:mob_state",
+      "elayaplus:player_state",
+      "elayaplus:world_state",
+      "elayaplus_winter:player_cosmetics",
+      "elayaplus_winter:level_season",
+      "noctostarsiege:player_cosmetics"
+    ]
+  },
+  "mixins": [
+    "noctostarsiege.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": ">=26.4 <27.0",
+    "java": ">=25",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": ">=3.9.0",
+    "cardinal-components-base": ">=8.2.0",
+    "cardinal-components-entity": ">=8.2.0",
+    "cardinal-components-level": ">=8.2.0",
+    "geckolib": ">=5.6",
+    "smartbrainlib": ">=2.0.4"
+  }
+}

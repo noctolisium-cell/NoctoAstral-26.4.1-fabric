@@ -1,0 +1,89 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "core": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "3.0": { "vector": [0, 360, 0] }
+          },
+          "position": {
+            "0.0": { "vector": [0, 0, 0], "easing": "easeInOutSine" },
+            "1.5": { "vector": [0, 0.6, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "ring": {
+          "rotation": {
+            "0.0": { "vector": [15, 0, 10] },
+            "3.0": { "vector": [15, -360, 10] }
+          }
+        }
+      }
+    },
+    "charge": {
+      "loop": false,
+      "animation_length": 0.6,
+      "bones": {
+        "core": {
+          "scale": {
+            "0.0": { "vector": [1.0, 1.0, 1.0] },
+            "0.3": { "vector": [1.35, 1.35, 1.35], "easing": "easeOutSine" },
+            "0.6": { "vector": [1.0, 1.0, 1.0], "easing": "easeInSine" }
+          }
+        },
+        "ring": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.6": { "vector": [0, -720, 0] }
+          }
+        }
+      }
+    },
+    "hit": {
+      "loop": false,
+      "animation_length": 0.35,
+      "bones": {
+        "core": {
+          "scale": {
+            "0.0": { "vector": [1.25, 1.25, 1.25] },
+            "0.35": { "vector": [1.0, 1.0, 1.0] }
+          }
+        },
+        "ring": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.35": { "vector": [0, 180, 0] }
+          }
+        }
+      }
+    },
+    "cast": {
+      "loop": false,
+      "animation_length": 0.75,
+      "bones": {
+        "core": {
+          "scale": {
+            "0.0": { "vector": [1.0, 1.0, 1.0] },
+            "0.25": { "vector": [1.5, 1.5, 1.5], "easing": "easeOutBack" },
+            "0.75": { "vector": [1.0, 1.0, 1.0], "easing": "easeInOutSine" }
+          }
+        },
+        "ring": {
+          "scale": {
+            "0.0": { "vector": [1.0, 1.0, 1.0] },
+            "0.25": { "vector": [1.6, 1.6, 1.6], "easing": "easeOutSine" },
+            "0.75": { "vector": [1.0, 1.0, 1.0], "easing": "easeInSine" }
+          },
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.75": { "vector": [0, -540, 0] }
+          }
+        }
+      }
+    }
+  }
+}

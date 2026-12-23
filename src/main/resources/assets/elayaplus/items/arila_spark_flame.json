@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "elayaplus:item/arila_spark_flame",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

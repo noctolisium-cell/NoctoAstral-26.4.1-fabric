@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "elayaplus_winter:block/holiday_wreath"
+    },
+    "facing=east": {
+      "model": "elayaplus_winter:block/holiday_wreath",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "elayaplus_winter:block/holiday_wreath",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "elayaplus_winter:block/holiday_wreath",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "block.elayaplus.arilo_altar": "Arilo Fusion Altar",
+  "block.elayaplus.spark_pedestal": "Spark Pedestal",
+  "block.elayaplus.arilo_rune_stone": "Arilo Rune Stone",
+  "entity.elayaplus.arilo_wisp": "Arilo Wisp",
+
+  "item.elayaplus.arilo_sovereign": "Primordial Crown of Arilo",
+  "item.elayaplus.arilo_spark_echo": "Arilo Spark: Echo",
+  "item.elayaplus.arilo_spark_storm": "Arilo Spark: Storm",
+  "item.elayaplus.arilo_spark_tide": "Arilo Spark: Tide",
+  "item.elayaplus.celestial_cube": "Cube of Celestial Facets",
+  "item.elayaplus.crimson_scythe": "Crimson Flame Scythe",
+  "item.elayaplus.eclipse_lantern": "Eclipse Lantern",
+  "item.elayaplus.ink_brush": "Arilo's Ink Brush",
+  "item.elayaplus.lightning_spear": "Lightning Spear",
+  "item.elayaplus.mole_drill_hammer": "Mole-V Drill Hammer",
+  "item.elayaplus.sculk_greatsword": "Deep Echo Claymore",
+  "item.elayaplus.seraph_wing_mantle": "Star Vortex Wings",
+  "item.elayaplus.sift_resonator": "Sift Resonator",
+  "item.elayaplus.tidal_heart": "Tidal Heart",
+  "item.elayaplus.wayfarer_astrolabe": "Wayfarer's Astrolabe",
+  "item.elayaplus.yarilo_ember": "Arilo Spark: Flame",
+
+  "tooltip.elayaplus.arilo_sovereign.1": "Fusion of the Four Sparks: Flame, Echo, Storm, and Tide.",
+  "tooltip.elayaplus.arilo_sovereign.2": "RMB (14s): 4-element beam (14 armor-piercing dmg) + heal & shield",
+  "tooltip.elayaplus.arilo_sovereign.3": "Shift+RMB (20s): Pulling vortex + lightning (16 dmg) + buffs",
+
+  "tooltip.elayaplus.arilo_spark_echo.1": "Second of the Four Sparks. Hears the pulse of silence itself.",
+  "tooltip.elayaplus.arilo_spark_echo.2": "RMB (10s): Highlights enemies within 28b + 9 armor-piercing dmg (8b)",
+  "tooltip.elayaplus.arilo_spark_echo.3": "Shift+RMB (12s): Shadow step dash + Invisibility (4s)",
+
+  "tooltip.elayaplus.arilo_spark_storm.1": "Third of the Four Sparks. Holds the first thunderclap of the sky.",
+  "tooltip.elayaplus.arilo_spark_storm.2": "RMB (3s): 20-block lightning bolt + chain shock",
+  "tooltip.elayaplus.arilo_spark_storm.3": "Shift+RMB: Gale air-jump • Falling strike chains lightning",
+
+  "tooltip.elayaplus.arilo_spark_tide.1": "Fourth of the Four Sparks. Breath of the deep ocean.",
+  "tooltip.elayaplus.arilo_spark_tide.2": "RMB (10s): Water wave (8 dmg), extinguishes fire and heals",
+  "tooltip.elayaplus.arilo_spark_tide.3": "Shift+RMB (12s): Absorption I + levitates enemies within 7b",
+
+  "tooltip.elayaplus.celestial_cube.1": "Shard of the starry vault that commands space itself.",
+  "tooltip.elayaplus.celestial_cube.2": "RMB (14s): Pulls enemies within 9b and deals 16 armor-piercing dmg",
+  "tooltip.elayaplus.celestial_cube.3": "Shift+RMB (18s): 1st sets Anchor + launch, 2nd recalls with heal & blast",
+
+  "tooltip.elayaplus.crimson_scythe.1": "Forged from crimson ash and inextinguishable heat.",
+  "tooltip.elayaplus.crimson_scythe.2": "RMB (14s): Fiery crescent (14 armor-piercing dmg) + lifesteal",
+  "tooltip.elayaplus.crimson_scythe.3": "Shift+RMB (18s): Crimson blast (8b) + Strength II, Speed II, Absorption II",
+
+  "tooltip.elayaplus.eclipse_lantern.1": "Within it burns the twin flame of Elaya.",
+  "tooltip.elayaplus.eclipse_lantern.2": "RMB (15s): Pulls mobs (10b), slows & weakens + grants 4 golden hearts",
+
+  "tooltip.elayaplus.ink_brush.1": "Paints enemies in living sculk and flame.",
+  "tooltip.elayaplus.ink_brush.2": "LMB: Applies Paint Mark • RMB (6s): Detonates all marked enemies (18b)",
+
+  "tooltip.elayaplus.lightning_spear.1": "Spear of celestial discharge.",
+  "tooltip.elayaplus.lightning_spear.2": "RMB (5s): Strikes lightning up to 20b + chain shock",
+
+  "tooltip.elayaplus.mole_drill_hammer.1": "Heavy subterranean steam-powered borer.",
+  "tooltip.elayaplus.mole_drill_hammer.2": "RMB (1.5s): Drills a 5×5 face (safe for chests, wood, and glass)",
+  "tooltip.elayaplus.mole_drill_hammer.3": "Shift+RMB (4s): Carves a 3×3 tunnel 4 blocks deep",
+
+  "tooltip.elayaplus.sculk_greatsword.1": "Heavy claymore steeped in the roar of the Ancient City.",
+  "tooltip.elayaplus.sculk_greatsword.2": "RMB (14s): 15-block sonic fissure (15 armor-piercing dmg)",
+  "tooltip.elayaplus.sculk_greatsword.3": "Shift+RMB (18s): Acoustic rift (10b) + Resistance II & Strength I",
+
+  "tooltip.elayaplus.seraph_wing_mantle.1": "Combat chestplate and elytra fused into one relic.",
+  "tooltip.elayaplus.seraph_wing_mantle.2": "In chest slot: firework flight, +6 armor, +15% speed",
+
+  "tooltip.elayaplus.sift_resonator.1": "Attuned to the hidden currents of the Sift.",
+  "tooltip.elayaplus.sift_resonator.2": "RMB (12s): Highlights through walls (18b) + Night Vision",
+  "tooltip.elayaplus.sift_resonator.3": "Shift+RMB (20s): Invisibility + Speed II (6s), blinds nearby foes",
+
+  "tooltip.elayaplus.tidal_heart.1": "A drop of quiet depth sealed within rings.",
+  "tooltip.elayaplus.tidal_heart.2": "RMB (8s): Pulling water vortex • Shift+RMB (10s): Tidal dash",
+  "tooltip.elayaplus.tidal_heart.3": "In water or rain, ability cooldowns are reduced by 25%",
+
+  "tooltip.elayaplus.wayfarer_astrolabe.1": "Ancient celestial navigator for distant journeys.",
+  "tooltip.elayaplus.wayfarer_astrolabe.2": "Shift+RMB: Save Beacon • RMB (20s): Starlight recall to Beacon",
+
+  "tooltip.elayaplus.yarilo_ember.1": "Arilo's first frequency — living flame in your hands.",
+  "tooltip.elayaplus.yarilo_ember.2": "RMB (5.5s): Blazing dash • Shift+RMB (12s): Supernova flash",
+  "tooltip.elayaplus.yarilo_ember.3": "Passive: Fire Resistance + Heat stacks on melee hits",
+
+  "message.elayaplus.cube_anchor_set": "✦ Space Anchor set (6s) — press Shift+RMB to recall",
+  "message.elayaplus.astrolabe_beacon_set": "✦ Wayfarer Beacon saved (%s)",
+
+  "subtitles.elayaplus.tide_heart_cast": "Abyssal Current",
+  "subtitles.elayaplus.tide_heart_implode": "Depth Implosion",
+  "subtitles.elayaplus.tide_cradle_open": "Tidal Cradle Opens",
+  "subtitles.elayaplus.tide_cradle_close": "Tidal Cradle Exhales",
+  "subtitles.elayaplus.tide_pulse_hit": "Depth Pulse",
+  "subtitles.elayaplus.lore_cross_ambient": "Deep hum of an ancient cross",
+  "subtitles.elayaplus.lore_holo_hum": "Soft projection hum",
+  "subtitles.elayaplus.lore_archive_click": "Archive relay clicks",
+  "subtitles.elayaplus.lore_signal_cut": "Signal cuts out",
+  "subtitles.elayaplus.lore_water_echo": "Deep water echo",
+  "subtitles.elayaplus.lore_rift_whisper": "Quiet spatial shift",
+  "subtitles.elayaplus.lore_spark_chime": "Spark chime",
+  "subtitles.elayaplus.judgment_orbital_full": "Orbital Judgment Strike",
+  "subtitles.elayaplus.judgment_aperture_open": "Celestial aperture opens",
+  "subtitles.elayaplus.judgment_charge_buildup": "Orbital charge builds",
+  "subtitles.elayaplus.judgment_laser_fire": "Orbital laser pierces the earth",
+  "item.elayaplus.arila_spark_flame": "Arila Spark: Flame",
+  "tooltip.elayaplus.arila_spark_flame.1": "✦ Relic of the Arila Constellation · Aspect of Sunset Flame",
+  "tooltip.elayaplus.arila_spark_flame.2": "\"When a dying star condenses its own light, its final breath ignites the firmament.\"",
+  "tooltip.elayaplus.arila_spark_flame.3": "LMB: Magic strike, chain (up to 2 foes) & Heat stacks (0–5; +2 on burning foes)",
+  "tooltip.elayaplus.arila_spark_flame.4": "RMB (8s): Flame Dash • Shift+RMB (28s): Supernova (+15%/stack, <35% HP boost)",
+  "message.elayaplus.arila_spark_flame.hud": "✦ Heat: %s [%s/5]  |  Dash: %s  |  Supernova: %s",
+  "message.elayaplus.arila_spark_flame.cd_dash": "✦ Flame Dash recharging: %ss (Heat: %s/5)",
+  "message.elayaplus.arila_spark_flame.cd_nova": "✦ Supernova recharging: %ss (Heat: %s/5)",
+  "message.elayaplus.arila_spark_flame.no_heat": "✦ Requires at least 1 Heat stack for Supernova",
+  "subtitles.elayaplus.spark_flame_hit": "Arila Flame Spark crackles",
+  "subtitles.elayaplus.spark_flame_dash": "Arila Flame Dash roars",
+  "subtitles.elayaplus.spark_flame_supernova": "Arila Supernova erupts",
+  "subtitles.elayaplus.spark_flame_max_heat": "Spark Heat peaks",
+  "subtitles.elayaplus.judgment_explosion_global": "Deafening orbital explosion"
+}

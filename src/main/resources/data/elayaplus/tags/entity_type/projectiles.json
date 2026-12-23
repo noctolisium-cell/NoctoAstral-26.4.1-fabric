@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:arrow",
+    "minecraft:spectral_arrow",
+    "minecraft:trident",
+    "minecraft:small_fireball",
+    "minecraft:fireball",
+    "minecraft:wither_skull",
+    "minecraft:shulker_bullet",
+    "minecraft:llama_spit",
+    "minecraft:snowball",
+    "minecraft:egg",
+    "minecraft:wind_charge",
+    "minecraft:breeze_wind_charge"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "elayaplus:font/white_flash.png",
+      "ascent": 128,
+      "height": 256,
+      "chars": [
+        "\ue001"
+      ]
+    }
+  ]
+}

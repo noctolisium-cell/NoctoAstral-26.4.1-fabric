@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "elayaplus_winter:item/year_shard_storm",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

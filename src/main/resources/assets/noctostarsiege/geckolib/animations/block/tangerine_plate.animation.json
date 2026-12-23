@@ -1,0 +1,60 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tangerine_plate.idle": {
+      "loop": true,
+      "animation_length": 4.0,
+      "bones": {
+        "tangerines": {
+          "rotation": {
+            "0.0": [
+              0,
+              -1,
+              0
+            ],
+            "2.0": [
+              0,
+              1,
+              0
+            ],
+            "4.0": [
+              0,
+              -1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.tangerine_plate.take": {
+      "loop": false,
+      "animation_length": 0.9,
+      "bones": {
+        "tangerines": {
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "0.25": [
+              1.08,
+              0.92,
+              1.08
+            ],
+            "0.6": [
+              0.97,
+              1.04,
+              0.97
+            ],
+            "0.9": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    }
+  }
+}

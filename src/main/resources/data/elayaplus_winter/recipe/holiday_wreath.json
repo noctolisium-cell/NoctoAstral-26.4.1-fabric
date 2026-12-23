@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LRL",
+    "L L",
+    "LGL"
+  ],
+  "key": {
+    "L": "minecraft:spruce_leaves",
+    "R": "minecraft:red_wool",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "elayaplus_winter:holiday_wreath",
+    "count": 1
+  }
+}

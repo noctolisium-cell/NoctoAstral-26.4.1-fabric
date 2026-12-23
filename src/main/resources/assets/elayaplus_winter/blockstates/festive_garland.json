@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "elayaplus_winter:block/festive_garland"
+    },
+    "facing=east": {
+      "model": "elayaplus_winter:block/festive_garland",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "elayaplus_winter:block/festive_garland",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "elayaplus_winter:block/festive_garland",
+      "y": 270
+    }
+  }
+}

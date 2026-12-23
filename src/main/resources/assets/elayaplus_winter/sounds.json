@@ -1,0 +1,206 @@
+{
+  "starfall_ambient": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_ambient",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_ambient",
+        "stream": true
+      }
+    ]
+  },
+  "starfall_prelude": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_prelude",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_prelude",
+        "volume": 0.95
+      }
+    ]
+  },
+  "starfall_whoosh": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_whoosh",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_whoosh_1",
+        "volume": 0.85,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "elayaplus_winter:starfall/starfall_whoosh_2",
+        "volume": 0.85,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "elayaplus_winter:starfall/starfall_whoosh_3",
+        "volume": 0.85,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "starfall_impact_flame": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_impact_flame",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_impact_flame",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "starfall_impact_tide": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_impact_tide",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_impact_tide",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "starfall_impact_echo": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_impact_echo",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_impact_echo",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "starfall_impact_storm": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_impact_storm",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_impact_storm",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "starfall_finale": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_finale",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_finale",
+        "volume": 0.95
+      }
+    ]
+  },
+  "starfall_shard_pickup": {
+    "subtitle": "subtitles.elayaplus_winter.starfall_shard_pickup",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:starfall/starfall_shard_pickup",
+        "volume": 0.9
+      }
+    ]
+  },
+  "winter_plaza_ambient": {
+    "subtitle": "subtitles.elayaplus_winter.winter_plaza_ambient",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:winter/winter_plaza_ambient",
+        "attenuation_distance": 28,
+        "stream": true
+      }
+    ]
+  },
+  "winter_blizzard_gust": {
+    "subtitle": "subtitles.elayaplus_winter.winter_blizzard_gust",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:winter/winter_blizzard_gust_1",
+        "volume": 0.65
+      },
+      {
+        "name": "elayaplus_winter:winter/winter_blizzard_gust_2",
+        "volume": 0.65
+      }
+    ]
+  },
+  "winter_frost_chime": {
+    "subtitle": "subtitles.elayaplus_winter.winter_frost_chime",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:winter/winter_frost_chime",
+        "volume": 0.6
+      }
+    ]
+  },
+  "winter_thaw_melt": {
+    "subtitle": "subtitles.elayaplus_winter.winter_thaw_melt",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:winter/winter_thaw_melt",
+        "volume": 0.75
+      }
+    ]
+  },
+  "winter_wish_cast": {
+    "subtitle": "subtitles.elayaplus_winter.winter_wish_cast",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:winter/winter_wish_cast",
+        "volume": 0.9
+      }
+    ]
+  },
+  "winter_lantern_release": {
+    "subtitle": "subtitles.elayaplus_winter.winter_lantern_release",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:winter/winter_lantern_release",
+        "volume": 0.8
+      }
+    ]
+  },
+  "winter_constellation_forge": {
+    "subtitle": "subtitles.elayaplus_winter.winter_constellation_forge",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:winter/winter_constellation_forge",
+        "volume": 1.0
+      }
+    ]
+  },
+  "cosmetic_join_chime": {
+    "subtitle": "subtitles.elayaplus_winter.cosmetic_join_chime",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:cosmetics/cosmetic_join_chime"
+      }
+    ]
+  },
+  "cosmetic_gui_open": {
+    "subtitle": "subtitles.elayaplus_winter.cosmetic_gui_open",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:cosmetics/cosmetic_gui_open",
+        "volume": 0.65
+      }
+    ]
+  },
+  "cosmetic_aura_equip": {
+    "subtitle": "subtitles.elayaplus_winter.cosmetic_aura_equip",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:cosmetics/cosmetic_aura_equip",
+        "volume": 0.75
+      }
+    ]
+  },
+  "cosmetic_aura_clear": {
+    "subtitle": "subtitles.elayaplus_winter.cosmetic_aura_clear",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:cosmetics/cosmetic_aura_clear",
+        "volume": 0.7
+      }
+    ]
+  },
+  "cosmetic_holo_place": {
+    "subtitle": "subtitles.elayaplus_winter.cosmetic_holo_place",
+    "sounds": [
+      {
+        "name": "elayaplus_winter:cosmetics/cosmetic_holo_place",
+        "volume": 0.75
+      }
+    ]
+  }
+}

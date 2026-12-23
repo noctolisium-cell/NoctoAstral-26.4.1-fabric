@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:cobblestone",
+    "I": "minecraft:iron_ingot",
+    "W": "minecraft:stick",
+    "F": "minecraft:flint"
+  },
+  "pattern": [
+    "IWI",
+    "SFS",
+    "SIS"
+  ],
+  "result": {
+    "id": "noctostarsiege:hand_crusher",
+    "count": 1
+  }
+}

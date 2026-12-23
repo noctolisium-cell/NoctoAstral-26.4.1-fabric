@@ -1,0 +1,116 @@
+{
+  "block.elayaplus.arilo_altar": "Алтарь Слияния Арилы",
+  "block.elayaplus.spark_pedestal": "Пьедестал Искры",
+  "block.elayaplus.arilo_rune_stone": "Рунический камень Арилы",
+  "entity.elayaplus.arilo_wisp": "Огонёк Арилы",
+
+  "item.elayaplus.arilo_sovereign": "Первородный Венец Арилы",
+  "item.elayaplus.arilo_spark_echo": "Искра Арилы: Эхо",
+  "item.elayaplus.arilo_spark_storm": "Искра Арилы: Гроза",
+  "item.elayaplus.arilo_spark_tide": "Искра Арилы: Прилив",
+  "item.elayaplus.celestial_cube": "Куб Небесных Граней",
+  "item.elayaplus.crimson_scythe": "Коса Багрового Пламени",
+  "item.elayaplus.eclipse_lantern": "Фонарь Затмения",
+  "item.elayaplus.ink_brush": "Кисть Арилы",
+  "item.elayaplus.lightning_spear": "Копьё Молнии",
+  "item.elayaplus.mole_drill_hammer": "Бур-Молот «Крот-V»",
+  "item.elayaplus.sculk_greatsword": "Клеймор Глубинного Эха",
+  "item.elayaplus.seraph_wing_mantle": "Крылья Звёздного Вихря",
+  "item.elayaplus.sift_resonator": "Резонатор Сифта",
+  "item.elayaplus.tidal_heart": "Сердце Прилива",
+  "item.elayaplus.wayfarer_astrolabe": "Астролябия Странника",
+  "item.elayaplus.yarilo_ember": "Искра Арилы: Пламя",
+
+  "tooltip.elayaplus.arilo_sovereign.1": "Слияние Четырёх Искр: Пламя, Эхо, Гроза и Прилив.",
+  "tooltip.elayaplus.arilo_sovereign.2": "ПКМ (14с): Луч 4 стихий (14 урона сквозь броню) + хил и щит",
+  "tooltip.elayaplus.arilo_sovereign.3": "Shift+ПКМ (20с): Вихрь стягивания + молния (16 урона) + баффы",
+
+  "tooltip.elayaplus.arilo_spark_echo.1": "Вторая из Четырёх Искр. Слышит пульс самой тишины.",
+  "tooltip.elayaplus.arilo_spark_echo.2": "ПКМ (10с): Подсветка в 28 бл. + 9 урона сквозь броню в 8 бл.",
+  "tooltip.elayaplus.arilo_spark_echo.3": "Shift+ПКМ (12с): Теневой шаг + Невидимость (4с)",
+
+  "tooltip.elayaplus.arilo_spark_storm.1": "Третья из Четырёх Искр. Хранит первый раскат неба.",
+  "tooltip.elayaplus.arilo_spark_storm.2": "ПКМ (3с): Разряд молнии на 20 бл. + цепной удар",
+  "tooltip.elayaplus.arilo_spark_storm.3": "Shift+ПКМ: Вихревой воздушный прыжок • Удар в падении бьёт цепью",
+
+  "tooltip.elayaplus.arilo_spark_tide.1": "Четвёртая из Четырёх Искр. Дыхание глубокого океана.",
+  "tooltip.elayaplus.arilo_spark_tide.2": "ПКМ (10с): Волна воды (8 урона), тушит огонь и лечит",
+  "tooltip.elayaplus.arilo_spark_tide.3": "Shift+ПКМ (12с): Щит I + поднимает врагов в 7 бл. в воздух",
+
+  "tooltip.elayaplus.celestial_cube.1": "Осколок звёздного свода, повелевающий пространством.",
+  "tooltip.elayaplus.celestial_cube.2": "ПКМ (14с): Стягивает врагов в 9 бл. и наносит 16 урона сквозь броню",
+  "tooltip.elayaplus.celestial_cube.3": "Shift+ПКМ (18с): 1-е — Якорь + взлёт, 2-е — откат с хилом и взрывом",
+
+  "tooltip.elayaplus.crimson_scythe.1": "Выкована из багрового пепла и неугасимого жара.",
+  "tooltip.elayaplus.crimson_scythe.2": "ПКМ (14с): Огненный серп (14 урона сквозь броню) + вампиризм",
+  "tooltip.elayaplus.crimson_scythe.3": "Shift+ПКМ (18с): Багровый взрыв (8 бл.) + Сила II, Скорость II, Щит II",
+
+  "tooltip.elayaplus.eclipse_lantern.1": "Внутри него не гаснет двойное пламя Элайи.",
+  "tooltip.elayaplus.eclipse_lantern.2": "ПКМ (15с): Стягивает мобов (10 бл.), замедляет + даёт 4 золотых сердца",
+
+  "tooltip.elayaplus.ink_brush.1": "Рисует по врагам живым скалком и пламенем.",
+  "tooltip.elayaplus.ink_brush.2": "ЛКМ: Ставит Метку Краски • ПКМ (6с): Подрывает всех помеченных в 18 бл.",
+
+  "tooltip.elayaplus.lightning_spear.1": "Копьё небесного разряда.",
+  "tooltip.elayaplus.lightning_spear.2": "ПКМ (5с): Бьёт молнией на 20 бл. + цепной разряд",
+
+  "tooltip.elayaplus.mole_drill_hammer.1": "Тяжёлый подземный паровой проходчик.",
+  "tooltip.elayaplus.mole_drill_hammer.2": "ПКМ (1.5с): Выбуривает квадрат 5×5 (бережно к сундукам и стеклу)",
+  "tooltip.elayaplus.mole_drill_hammer.3": "Shift+ПКМ (4с): Пробивает тоннель 3×3 на 4 блока вглубь",
+
+  "tooltip.elayaplus.sculk_greatsword.1": "Тяжёлый двуручник, впитавший рёв Древнего Города.",
+  "tooltip.elayaplus.sculk_greatsword.2": "ПКМ (14с): Звуковая трещина на 15 бл. (15 урона сквозь броню)",
+  "tooltip.elayaplus.sculk_greatsword.3": "Shift+ПКМ (18с): Акустический разлом (10 бл.) + Сопр. II и Сила I",
+
+  "tooltip.elayaplus.seraph_wing_mantle.1": "Боевой нагрудник и элитры в одном предмете.",
+  "tooltip.elayaplus.seraph_wing_mantle.2": "В слоте груди: полёт на фейерверках, +6 брони, +15% скорости",
+
+  "tooltip.elayaplus.sift_resonator.1": "Отзывается на скрытые потоки Сифта в этом мире.",
+  "tooltip.elayaplus.sift_resonator.2": "ПКМ (12с): Подсветка сквозь стены (18 бл.) + Ночн. зрение",
+  "tooltip.elayaplus.sift_resonator.3": "Shift+ПКМ (20с): Невидимость + Скорость II (6с), ослепляет врагов",
+
+  "tooltip.elayaplus.tidal_heart.1": "Запечатанная в кольцах капля тихой глубины.",
+  "tooltip.elayaplus.tidal_heart.2": "ПКМ (8с): Водоворот стягивает врагов • Shift+ПКМ (10с): Нырок в течение",
+  "tooltip.elayaplus.tidal_heart.3": "В воде и под дождём перезарядка умений -25%",
+
+  "tooltip.elayaplus.wayfarer_astrolabe.1": "Древний небесный навигатор для долгих странствий.",
+  "tooltip.elayaplus.wayfarer_astrolabe.2": "Shift+ПКМ: Сохранить Маяк • ПКМ (20с): Звёздный возврат к Маяку",
+
+  "tooltip.elayaplus.yarilo_ember.1": "Первая частота Арилы — живое пламя в твоих руках.",
+  "tooltip.elayaplus.yarilo_ember.2": "ПКМ (5.5с): Огненный рывок • Shift+ПКМ (12с): Вспышка сверхновой",
+  "tooltip.elayaplus.yarilo_ember.3": "Пассивно: Огнестойкость + стаки Жара на ударах",
+
+  "message.elayaplus.cube_anchor_set": "✦ Якорь Пространства установлен (6с) — нажмите Shift+ПКМ для возврата",
+  "message.elayaplus.astrolabe_beacon_set": "✦ Маяк Странника сохранён (%s)",
+
+  "subtitles.elayaplus.tide_heart_cast": "Течение Бездны",
+  "subtitles.elayaplus.tide_heart_implode": "Схлопывание глубины",
+  "subtitles.elayaplus.tide_cradle_open": "Раскрытие Колыбели Прилива",
+  "subtitles.elayaplus.tide_cradle_close": "Выдох Колыбели Прилива",
+  "subtitles.elayaplus.tide_pulse_hit": "Импульс глубины",
+  "subtitles.elayaplus.lore_cross_ambient": "Глубокий гул древнего креста",
+  "subtitles.elayaplus.lore_holo_hum": "Тихий гул проекции",
+  "subtitles.elayaplus.lore_archive_click": "Щелчок архивного реле",
+  "subtitles.elayaplus.lore_signal_cut": "Срыв сигнала",
+  "subtitles.elayaplus.lore_water_echo": "Глубокий водный отголосок",
+  "subtitles.elayaplus.lore_rift_whisper": "Тихий сдвиг пространства",
+  "subtitles.elayaplus.lore_spark_chime": "Отклик Искры",
+  "subtitles.elayaplus.judgment_orbital_full": "Орбитальный удар Кары",
+  "subtitles.elayaplus.judgment_aperture_open": "Небесный затвор раскрывается",
+  "subtitles.elayaplus.judgment_charge_buildup": "Накопление орбитального заряда",
+  "subtitles.elayaplus.judgment_laser_fire": "Орбитальный лазер пробивает землю",
+  "item.elayaplus.arila_spark_flame": "Искра Арилы: Пламя",
+  "tooltip.elayaplus.arila_spark_flame.1": "✦ Реликвия созвездия Арилы · Стихия Закатного Пламени",
+  "tooltip.elayaplus.arila_spark_flame.2": "«Когда угасающая звезда сжимает собственный свет, её последний выдох сжигает небосвод.»",
+  "tooltip.elayaplus.arila_spark_flame.3": "ЛКМ: маг. удар, цепь (до 2 врагов) и стаки Жара (0–5; +2 по горящим)",
+  "tooltip.elayaplus.arila_spark_flame.4": "ПКМ (8с): Огненный рывок • Shift+ПКМ (28с): Сверхновая (+15%/стак, усиление <35% ХП)",
+  "message.elayaplus.arila_spark_flame.hud": "✦ Жар: %s [%s/5]  |  Рывок: %s  |  Сверхновая: %s",
+  "message.elayaplus.arila_spark_flame.cd_dash": "✦ Огненный рывок перезаряжается: %sс (Жар: %s/5)",
+  "message.elayaplus.arila_spark_flame.cd_nova": "✦ Сверхновая перезаряжается: %sс (Жар: %s/5)",
+  "message.elayaplus.arila_spark_flame.no_heat": "✦ Нужен хотя бы 1 стак Жара для Сверхновой",
+  "subtitles.elayaplus.spark_flame_hit": "Вспышка Искры Пламени",
+  "subtitles.elayaplus.spark_flame_dash": "Огненный рывок Арилы",
+  "subtitles.elayaplus.spark_flame_supernova": "Взрыв Сверхновой Арилы",
+  "subtitles.elayaplus.spark_flame_max_heat": "Пик Жара Искры",
+  "subtitles.elayaplus.judgment_explosion_global": "Оглушительный орбитальный взрыв"
+}

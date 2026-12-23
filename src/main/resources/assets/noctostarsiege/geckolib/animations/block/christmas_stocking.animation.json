@@ -1,0 +1,113 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.christmas_stocking.idle": {
+      "loop": true,
+      "animation_length": 4.0,
+      "bones": {
+        "stocking_body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              -2.5
+            ],
+            "2.0": [
+              0,
+              0,
+              2.5
+            ],
+            "4.0": [
+              0,
+              0,
+              -2.5
+            ]
+          }
+        },
+        "jingle_bell": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              4.0
+            ],
+            "2.0": [
+              0,
+              0,
+              -4.0
+            ],
+            "4.0": [
+              0,
+              0,
+              4.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.christmas_stocking.jingle": {
+      "loop": false,
+      "animation_length": 1.4,
+      "bones": {
+        "stocking_body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              12
+            ],
+            "0.55": [
+              0,
+              0,
+              -10
+            ],
+            "0.9": [
+              0,
+              0,
+              6
+            ],
+            "1.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "jingle_bell": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              0,
+              0,
+              -22
+            ],
+            "0.5": [
+              0,
+              0,
+              24
+            ],
+            "0.85": [
+              0,
+              0,
+              -14
+            ],
+            "1.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

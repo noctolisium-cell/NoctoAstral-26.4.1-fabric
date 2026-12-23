@@ -1,0 +1,240 @@
+{
+  "credit": "NoctoStarSiege - Modernized Industrial Black Iron Lantern",
+  "textures": {
+    "metal": "noctostarsiege:item/black_iron_metal",
+    "glass": "noctostarsiege:item/lantern_glass",
+    "particle": "noctostarsiege:item/black_iron_metal"
+  },
+  "elements": [
+    {
+      "name": "base_plate",
+      "from": [4.5, 0.5, 4.5],
+      "to": [11.5, 2.0, 11.5],
+      "faces": {
+        "north": {"uv": [0, 12, 16, 16], "texture": "#metal"},
+        "east": {"uv": [0, 12, 16, 16], "texture": "#metal"},
+        "south": {"uv": [0, 12, 16, 16], "texture": "#metal"},
+        "west": {"uv": [0, 12, 16, 16], "texture": "#metal"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#metal"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "base_collar",
+      "from": [5.2, 2.0, 5.2],
+      "to": [10.8, 3.0, 10.8],
+      "faces": {
+        "north": {"uv": [2, 10, 14, 13], "texture": "#metal"},
+        "east": {"uv": [2, 10, 14, 13], "texture": "#metal"},
+        "south": {"uv": [2, 10, 14, 13], "texture": "#metal"},
+        "west": {"uv": [2, 10, 14, 13], "texture": "#metal"},
+        "up": {"uv": [2, 2, 14, 14], "texture": "#metal"},
+        "down": {"uv": [2, 2, 14, 14], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "strut_nw",
+      "from": [4.7, 2.0, 4.7],
+      "to": [5.7, 11.8, 5.7],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "east": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "south": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "west": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "up": {"uv": [0, 0, 3, 3], "texture": "#metal"},
+        "down": {"uv": [0, 0, 3, 3], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "strut_ne",
+      "from": [10.3, 2.0, 4.7],
+      "to": [11.3, 11.8, 5.7],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "east": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "south": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "west": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "up": {"uv": [0, 0, 3, 3], "texture": "#metal"},
+        "down": {"uv": [0, 0, 3, 3], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "strut_sw",
+      "from": [4.7, 2.0, 10.3],
+      "to": [5.7, 11.8, 11.3],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "east": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "south": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "west": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "up": {"uv": [0, 0, 3, 3], "texture": "#metal"},
+        "down": {"uv": [0, 0, 3, 3], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "strut_se",
+      "from": [10.3, 2.0, 10.3],
+      "to": [11.3, 11.8, 11.3],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "east": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "south": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "west": {"uv": [0, 0, 3, 16], "texture": "#metal"},
+        "up": {"uv": [0, 0, 3, 3], "texture": "#metal"},
+        "down": {"uv": [0, 0, 3, 3], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "cage_ring_north",
+      "from": [5.7, 7.0, 4.9],
+      "to": [10.3, 7.6, 5.4],
+      "faces": {
+        "north": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "south": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "up": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "down": {"uv": [0, 7, 16, 9], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "cage_ring_south",
+      "from": [5.7, 7.0, 10.6],
+      "to": [10.3, 7.6, 11.1],
+      "faces": {
+        "north": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "south": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "up": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "down": {"uv": [0, 7, 16, 9], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "cage_ring_west",
+      "from": [4.9, 7.0, 5.7],
+      "to": [5.4, 7.6, 10.3],
+      "faces": {
+        "east": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "west": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "up": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "down": {"uv": [0, 7, 16, 9], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "cage_ring_east",
+      "from": [10.6, 7.0, 5.7],
+      "to": [11.1, 7.6, 10.3],
+      "faces": {
+        "east": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "west": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "up": {"uv": [0, 7, 16, 9], "texture": "#metal"},
+        "down": {"uv": [0, 7, 16, 9], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "glass_chamber",
+      "from": [5.4, 3.0, 5.4],
+      "to": [10.6, 11.5, 10.6],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#glass"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#glass"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#glass"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#glass"}
+      }
+    },
+    {
+      "name": "top_flange",
+      "from": [4.4, 11.5, 4.4],
+      "to": [11.6, 12.8, 11.6],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 4], "texture": "#metal"},
+        "east": {"uv": [0, 0, 16, 4], "texture": "#metal"},
+        "south": {"uv": [0, 0, 16, 4], "texture": "#metal"},
+        "west": {"uv": [0, 0, 16, 4], "texture": "#metal"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#metal"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "top_hood",
+      "from": [5.6, 12.8, 5.6],
+      "to": [10.4, 14.0, 10.4],
+      "faces": {
+        "north": {"uv": [2, 2, 14, 6], "texture": "#metal"},
+        "east": {"uv": [2, 2, 14, 6], "texture": "#metal"},
+        "south": {"uv": [2, 2, 14, 6], "texture": "#metal"},
+        "west": {"uv": [2, 2, 14, 6], "texture": "#metal"},
+        "up": {"uv": [2, 2, 14, 14], "texture": "#metal"},
+        "down": {"uv": [2, 2, 14, 14], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "handle_left",
+      "from": [6.4, 14.0, 7.6],
+      "to": [7.1, 15.8, 8.4],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 6], "texture": "#metal"},
+        "east": {"uv": [0, 0, 3, 6], "texture": "#metal"},
+        "south": {"uv": [0, 0, 3, 6], "texture": "#metal"},
+        "west": {"uv": [0, 0, 3, 6], "texture": "#metal"},
+        "up": {"uv": [0, 0, 3, 3], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "handle_right",
+      "from": [8.9, 14.0, 7.6],
+      "to": [9.6, 15.8, 8.4],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 6], "texture": "#metal"},
+        "east": {"uv": [0, 0, 3, 6], "texture": "#metal"},
+        "south": {"uv": [0, 0, 3, 6], "texture": "#metal"},
+        "west": {"uv": [0, 0, 3, 6], "texture": "#metal"},
+        "up": {"uv": [0, 0, 3, 3], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "handle_top",
+      "from": [6.4, 15.2, 7.6],
+      "to": [9.6, 15.9, 8.4],
+      "faces": {
+        "north": {"uv": [0, 0, 12, 3], "texture": "#metal"},
+        "east": {"uv": [0, 0, 3, 3], "texture": "#metal"},
+        "south": {"uv": [0, 0, 12, 3], "texture": "#metal"},
+        "west": {"uv": [0, 0, 3, 3], "texture": "#metal"},
+        "up": {"uv": [0, 0, 12, 3], "texture": "#metal"},
+        "down": {"uv": [0, 0, 12, 3], "texture": "#metal"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [12, 45, 0],
+      "translation": [0, -1.5, 1.0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [12, 45, 0],
+      "translation": [0, -1.5, 1.0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 45, 0],
+      "translation": [1.0, 0.5, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 45, 0],
+      "translation": [1.0, 0.5, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "ground": {
+      "translation": [0, 2.0, 0],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "gui": {
+      "rotation": [24, 38, 0],
+      "translation": [0, 0.25, 0],
+      "scale": [0.88, 0.88, 0.88]
+    },
+    "fixed": {
+      "scale": [0.85, 0.85, 0.85]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "S": "minecraft:snow_block"
+  },
+  "result": {
+    "id": "elayaplus_winter:festive_snowman",
+    "count": 1
+  }
+}

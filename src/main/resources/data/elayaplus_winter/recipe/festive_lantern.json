@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    " G ",
+    "DDD"
+  ],
+  "key": {
+    "C": "minecraft:candle",
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:deepslate"
+  },
+  "result": {
+    "id": "elayaplus_winter:festive_lantern",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PTP",
+    " S "
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "T": "minecraft:torch",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "elayaplus_winter:sky_lantern",
+    "count": 4
+  }
+}

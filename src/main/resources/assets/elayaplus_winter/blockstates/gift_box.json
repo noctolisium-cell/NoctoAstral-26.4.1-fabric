@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "elayaplus_winter:block/gift_box"
+    },
+    "facing=east": {
+      "model": "elayaplus_winter:block/gift_box",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "elayaplus_winter:block/gift_box",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "elayaplus_winter:block/gift_box",
+      "y": 270
+    }
+  }
+}
