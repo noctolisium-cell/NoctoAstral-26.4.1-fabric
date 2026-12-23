@@ -11,7 +11,10 @@ import com.noctolisium.noctoastral.item.ModPotions;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biomes;
 
@@ -85,13 +88,17 @@ public final class NoctoAstralMod implements ModInitializer {
             );
         }
         if (ModConfig.i.p14 > 0) {
+            BiomeModifications.create(Identifier.fromNamespaceAndPath(I, "sulfur_caves_creepers"))
+                    .add(ModificationPhase.REMOVALS,
+                            BiomeSelectors.includeByKey(Biomes.SULFUR_CAVES),
+                            ctx -> ctx.getMobSpawnSettings().removeSpawnsOfEntityType(EntityTypes.CREEPER));
             BiomeModifications.addSpawn(
                     BiomeSelectors.includeByKey(Biomes.SULFUR_CAVES),
                     MobCategory.MONSTER,
                     ModEntities.SULFUR_CREEPER,
                     ModConfig.i.p14,
                     1,
-                    2
+                    3
             );
         }
         if (ModConfig.i.p16 > 0) {

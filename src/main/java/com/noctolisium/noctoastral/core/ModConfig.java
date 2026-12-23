@@ -36,7 +36,7 @@ public final class ModConfig {
     @SerialEntry public int p11 = 10;
     @SerialEntry public double p12 = 0.10;
     @SerialEntry public int p13 = 12;
-    @SerialEntry public int p14 = 10;
+    @SerialEntry public int p14 = 60;
     @SerialEntry public double p15 = 0.001;
     @SerialEntry public int p16 = 15;
     @SerialEntry public int p17 = 12;

@@ -5,6 +5,7 @@ import com.noctolisium.noctoastral.blocks.ChristmasStockingBlockEntity;
 import com.noctolisium.noctoastral.blocks.IcePedestalBlockEntity;
 import com.noctolisium.noctoastral.blocks.WinterMusicBoxBlockEntity;
 import com.noctolisium.noctoastral.blocks.client.ChristmasTreeGeoRenderer;
+import com.noctolisium.noctoastral.blocks.client.CrateMonumentGeoRenderer;
 import com.noctolisium.noctoastral.blocks.client.DecorBlockGeoRenderer;
 import com.noctolisium.noctoastral.core.NoctoAstralMod;
 import com.noctolisium.noctoastral.cosmetic.network.CosmeticNetworking;
@@ -43,7 +44,8 @@ public final class CosmeticModuleClient {
     }
 
     public static void init() {
-        // GeckoLib 5.6 3D-рендереры для ёлки и декоративных BlockEntity (с glowmask)
+        // GeckoLib 5.6 3D-рендереры для сундуков-монументов, ёлки и декоративных BlockEntity (с glowmask)
+        registerBer("crate_monument", CrateMonumentGeoRenderer::new);
         registerBer("christmas_tree", ChristmasTreeGeoRenderer::new);
         registerBer("christmas_stocking", ctx -> new DecorBlockGeoRenderer<ChristmasStockingBlockEntity>(ctx, "christmas_stocking"));
         registerBer("winter_music_box", ctx -> new DecorBlockGeoRenderer<WinterMusicBoxBlockEntity>(ctx, "winter_music_box"));
