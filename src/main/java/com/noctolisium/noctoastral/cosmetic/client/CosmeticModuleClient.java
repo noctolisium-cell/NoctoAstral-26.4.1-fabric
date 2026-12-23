@@ -1,6 +1,12 @@
 package com.noctolisium.noctoastral.cosmetic.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.noctolisium.noctoastral.blocks.ChristmasStockingBlockEntity;
+import com.noctolisium.noctoastral.blocks.IcePedestalBlockEntity;
+import com.noctolisium.noctoastral.blocks.WinterMusicBoxBlockEntity;
+import com.noctolisium.noctoastral.blocks.client.ChristmasTreeGeoRenderer;
+import com.noctolisium.noctoastral.blocks.client.DecorBlockGeoRenderer;
+import com.noctolisium.noctoastral.core.NoctoAstralMod;
 import com.noctolisium.noctoastral.cosmetic.network.CosmeticNetworking;
 import com.noctolisium.noctoastral.cosmetic.registry.CosmeticRegistry;
 import com.noctolisium.noctoastral.crate.CrateMonumentBlockEntity;
@@ -11,7 +17,13 @@ import com.noctolisium.noctoastral.tree.client.ChristmasTreeScreen;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.core.Registry;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * Клиентская инициализация косметики, сундуков-монументов и наряжаемой ёлки (Модули 01–09).
@@ -21,7 +33,22 @@ public final class CosmeticModuleClient {
 
     private CosmeticModuleClient() {}
 
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBer(
+            String id, BlockEntityRendererProvider<T, S> provider) {
+        Registry.register(
+                BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                Identifier.fromNamespaceAndPath(NoctoAstralMod.I, id),
+                provider
+        );
+    }
+
     public static void init() {
+        // GeckoLib 5.6 3D-рендереры для ёлки и декоративных BlockEntity (с glowmask)
+        registerBer("christmas_tree", ChristmasTreeGeoRenderer::new);
+        registerBer("christmas_stocking", ctx -> new DecorBlockGeoRenderer<ChristmasStockingBlockEntity>(ctx, "christmas_stocking"));
+        registerBer("winter_music_box", ctx -> new DecorBlockGeoRenderer<WinterMusicBoxBlockEntity>(ctx, "winter_music_box"));
+        registerBer("ice_pedestal", ctx -> new DecorBlockGeoRenderer<IcePedestalBlockEntity>(ctx, "ice_pedestal"));
+
         ClientPlayNetworking.registerGlobalReceiver(CosmeticNetworking.SyncCosmeticRegistryPayload.TYPE, (payload, ctx) ->
                 ctx.client().execute(() -> {
                     CosmeticRegistry.applySyncedRegistry(payload.rawJsonEntries());

@@ -1,26 +1,40 @@
-# Epic Siege × UpgradedMobs 26.3 (Fabric)
+# NoctoAstral
 
-Объединённый мод для **Minecraft 26.3** на **Fabric** (необфусцированный код, без Yarn, требуется **Fabric API**).
+Мод для **Minecraft 26.4.1 (Fabric)** от **Noctolisium Team**.
 
-## Что внутри
+## Установка
 
-### Из Epic Siege (Java)
-- Увеличенная дальность обнаружения враждебных мобов (64 блока + модификатор +25 из UpgradedMobs)
-- Криперы подрывают стены, если путь к цели перекрыт (`creeperBreaching: true`)
-- Во **всех измерениях** враждебные мобы спавнятся с крипером на голове: **2.6%** — обычный крипер, **0.6%** — заряженный крипер
-- Ломание блоков зомби отключено по умолчанию (`zombieDigging: false`)
+1. Установите **Fabric Loader `0.20.1+`** для **Minecraft `26.4.1`** (требуется **Java 25**).
+2. Поместите файл мода (`NoctoAstral_26.4.1_<version>.jar`) в папку `mods`.
+3. Установите обязательные библиотеки из списка ниже.
 
-### Встроенный датапак ElayaPlus UpgradedMobs 26.3 (`src/main/resources/data/`)
-Загружается автоматически вместе с модом (отдельно кидать в `datapacks/` не нужно):
-- Рывки и укусы зомби, выпады криперов с огненными частицами
-- Пауки стреляют временной паутиной (исчезает через 3 сек) и делают рывки
-- Усиленные скелеты, ведьмы (туманные и взрывные зелья), разбойники, вызыватели (тройные челюсти, лечение)
-- Утопленники затягивают под воду, брутальные пиглины подбрасывают, ифриты выпускают вспышки, древние стражи кастуют заклинания и призывают мини-стражей
+## Зависимости
 
-## Как скомпилировать
+- **Fabric API** — `0.170.0+26.4.1`
+- **YetAnotherConfigLib (YACL)** — `>= 3.9.0`
+- **Cardinal Components API** — `>= 8.2.0` (`base`, `entity`, `level`)
+- **GeckoLib** — `>= 5.6`
+- **SmartBrainLib** — `>= 2.0.4`
 
-1. Установите **JDK 25** (Eclipse Temurin или Microsoft OpenJDK).
-2. Распакуйте архив и откройте папку в **IntelliJ IDEA** (или выполните `gradle build` в терминале).
-3. Готовый `.jar` появится в `build/libs/`.
+## Сборка из исходников
 
-Конфиг `config/epicsiege.json` создаётся автоматически при первом запуске игры.
+Требования: **JDK 25**.
+
+```bash
+git clone https://github.com/noctolisium-cell/NoctoAstral-26.4.1-fabric.git
+cd NoctoAstral-26.4.1-fabric
+./gradlew build
+```
+
+Готовый `.jar` появится в `build/libs/`.
+
+## Контакты
+
+- GitHub: [https://github.com/noctolisium-cell](https://github.com/noctolisium-cell)
+- Email: `noctolisium@gmail.com`
+
+## Лицензия
+
+Проект распространяется под лицензией **Noctolisium Ecosystem License (NEL)**. Подробности в файле [LICENSE](LICENSE).
+
+© 2026 Noctolisium Team

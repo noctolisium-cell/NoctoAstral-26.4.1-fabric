@@ -1,5 +1,11 @@
 package com.noctolisium.noctoastral.blocks;
 
+import com.geckolib.animatable.GeoBlockEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -10,13 +16,25 @@ import net.minecraft.world.level.storage.ValueOutput;
 /**
  * BlockEntity Новогоднего носка (Модуль 09): 1 слот тайного подарка, владелец и имя дарителя.
  */
-public class ChristmasStockingBlockEntity extends BlockEntity {
+public class ChristmasStockingBlockEntity extends BlockEntity implements GeoBlockEntity {
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private ItemStack storedItem = ItemStack.EMPTY;
     private String ownerUuid = "";
     private String senderName = "";
 
     public ChristmasStockingBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CHRISTMAS_STOCKING, pos, state);
+    }
+
+    @Override
+    public void registerControllers(ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE_ANIM)));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.geoCache;
     }
 
     public ItemStack getStoredItem() {
