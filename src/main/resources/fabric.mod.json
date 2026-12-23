@@ -7,8 +7,8 @@
     "elayaplus_winter"
   ],
   "version": "${version}",
-  "name": "NoctoStarSiege",
-  "description": "World gameplay adjustments, ElayaPlus artifacts & Winter Overhaul.",
+  "name": "Astral Winter",
+  "description": "Hardcore siege mechanics, ElayaPlus artifacts, Winter Overhaul, custom cosmetics & Hand Crusher for Minecraft 26.4.1.",
   "authors": [
     "Noctolisium Team"
   ],
@@ -22,13 +22,13 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.noctolisium.noctostarsiege.core.NoctoStarSiegeMod"
+      "com.noctolisium.noctoastral.core.NoctoAstralMod"
     ],
     "client": [
-      "com.noctolisium.noctostarsiege.client.NoctoStarSiegeClient"
+      "com.noctolisium.noctoastral.client.NoctoAstralClient"
     ],
     "cardinal-components": [
-      "com.noctolisium.noctostarsiege.core.ModComponents"
+      "com.noctolisium.noctoastral.core.ModComponents"
     ]
   },
   "custom": {
@@ -42,7 +42,7 @@
     ]
   },
   "mixins": [
-    "noctostarsiege.mixins.json"
+    "noctoastral.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",

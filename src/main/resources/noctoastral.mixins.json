@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "package": "com.noctolisium.noctoastral.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "MobGoalSelectorAccessor",
+    "CreeperExplodeMixin",
+    "ParchedArrowMixin",
+    "InventorySoulboundMixin",
+    "ServerPlayerCloneMixin",
+    "LivingEntityCleaveMixin",
+    "BiomeSourceMixin",
+    "MultiNoiseBiomeSourceMixin",
+    "NoiseBasedChunkGeneratorMixin",
+    "BiomeSnowMixin",
+    "SnowPathfindingMixin",
+    "SnowLayerThawMixin",
+    "IceBlockThawMixin",
+    "PlayerDisplayNameMixin"
+  ],
+  "client": [
+    "client.AuroraSkyMixin",
+    "client.WeatherEffectRendererMixin",
+    "client.AvatarRendererMixin",
+    "client.HumanoidArmorLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
