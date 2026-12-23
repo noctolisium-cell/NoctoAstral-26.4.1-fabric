@@ -112,10 +112,26 @@ public final class CosmeticGeoRenderer extends GeoObjectRenderer<CosmeticAnimata
             }
         }
 
+        private static Identifier toGeckoModelId(Identifier id) {
+            if (id == null) return Identifier.fromNamespaceAndPath(NoctoAstralMod.I, "cosmetics/placeholder");
+            String path = id.getPath();
+            if (path.startsWith("geckolib/models/")) path = path.substring("geckolib/models/".length());
+            if (path.endsWith(".geo.json")) path = path.substring(0, path.length() - ".geo.json".length());
+            return Identifier.fromNamespaceAndPath(id.getNamespace(), path);
+        }
+
+        private static Identifier toGeckoAnimId(Identifier id) {
+            if (id == null) return Identifier.fromNamespaceAndPath(NoctoAstralMod.I, "cosmetics/placeholder");
+            String path = id.getPath();
+            if (path.startsWith("geckolib/animations/")) path = path.substring("geckolib/animations/".length());
+            if (path.endsWith(".animation.json")) path = path.substring(0, path.length() - ".animation.json".length());
+            return Identifier.fromNamespaceAndPath(id.getNamespace(), path);
+        }
+
         @Override
         public Identifier getModelResource(GeoRenderState renderState) {
             Identifier geo = renderState.getGeckolibData(GEO_TICKET);
-            return geo != null ? geo : FALLBACK_GEO;
+            return toGeckoModelId(geo != null ? geo : FALLBACK_GEO);
         }
 
         @Override
@@ -127,7 +143,7 @@ public final class CosmeticGeoRenderer extends GeoObjectRenderer<CosmeticAnimata
         @Override
         public Identifier getAnimationResource(CosmeticAnimatable animatable) {
             Identifier anim = animatable.getAnimationResource();
-            return anim != null ? anim : FALLBACK_ANIM;
+            return toGeckoAnimId(anim != null ? anim : FALLBACK_ANIM);
         }
     }
 }

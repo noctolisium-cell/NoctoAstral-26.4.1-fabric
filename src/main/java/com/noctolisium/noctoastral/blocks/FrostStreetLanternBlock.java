@@ -16,18 +16,22 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Уличный морозный фонарь 1x3 (Модуль 09):
  * - part = LOWER | MIDDLE | UPPER, свет 15 на UPPER
  * - fire_type = WARM_GOLD | ICE_BLUE (переключается льдом/снежком и огнивом/факелом/углём)
  */
-public class FrostStreetLanternBlock extends Block {
+public class FrostStreetLanternBlock extends Block implements EntityBlock {
     public enum Part implements StringRepresentable {
         LOWER("lower"), MIDDLE("middle"), UPPER("upper");
         private final String name;
@@ -135,5 +139,16 @@ public class FrostStreetLanternBlock extends Block {
             level.addParticle(state.getValue(FIRE_TYPE) == FireType.ICE_BLUE ? ParticleTypes.SNOWFLAKE : ParticleTypes.SMALL_FLAME,
                     x, y, z, 0.0, 0.015, 0.0);
         }
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.INVISIBLE;
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return state.getValue(PART) == Part.LOWER ? new SimpleDecorBlockEntity(pos, state) : null;
     }
 }

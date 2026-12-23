@@ -10,10 +10,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,7 +25,7 @@ import java.util.Map;
 /**
  * Снежный шар (Модуль 09): свет 4, при ПКМ запускает плотную мини-метель и хрустальный звон (кулдаун 2 сек).
  */
-public class SnowGlobeBlock extends Block {
+public class SnowGlobeBlock extends Block implements EntityBlock {
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 10.0, 12.0);
     private static final Map<BlockPos, Long> COOLDOWNS = new HashMap<>();
 
@@ -46,5 +50,16 @@ public class SnowGlobeBlock extends Block {
             sl.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5, pos.getY() + 0.45, pos.getZ() + 0.5, 36, 0.22, 0.25, 0.22, 0.025);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.INVISIBLE;
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new SimpleDecorBlockEntity(pos, state);
     }
 }

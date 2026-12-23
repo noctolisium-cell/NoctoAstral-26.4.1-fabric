@@ -49,6 +49,22 @@ public final class ModBlockEntities {
                     new Block[]{ModBlocks.ICE_PEDESTAL}).build()
     );
 
+    public static final BlockEntityType<SimpleDecorBlockEntity> SIMPLE_DECOR = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(NoctoAstralMod.I, "simple_decor"),
+            FabricBlockEntityTypeBuilder.create(SimpleDecorBlockEntity::new,
+                    new Block[]{
+                            ModBlocks.FROST_STREET_LANTERN,
+                            ModBlocks.HOT_COCOA_MUG,
+                            ModBlocks.SNOW_GLOBE,
+                            ModBlocks.TANGERINE_PLATE,
+                            ModBlocks.ICICLE_FRINGE,
+                            ModBlocks.FESTIVE_CARPET_RED_GOLD,
+                            ModBlocks.FESTIVE_CARPET_BLUE_SILVER,
+                            ModBlocks.FESTIVE_CARPET_PINE
+                    }).build()
+    );
+
     private ModBlockEntities() {}
 
     public static void register() {

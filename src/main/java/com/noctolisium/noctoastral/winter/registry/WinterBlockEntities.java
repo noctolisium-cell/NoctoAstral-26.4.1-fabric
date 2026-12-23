@@ -4,6 +4,7 @@ import com.noctolisium.noctoastral.winter.WinterModule;
 import com.noctolisium.noctoastral.winter.block.entity.FestiveSnowmanBlockEntity;
 import com.noctolisium.noctoastral.winter.block.entity.GiftBoxBlockEntity;
 import com.noctolisium.noctoastral.winter.block.entity.HologramProjectorBlockEntity;
+import com.noctolisium.noctoastral.winter.block.entity.WinterDecorBlockEntity;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,6 +26,11 @@ public final class WinterBlockEntities {
         BuiltInRegistries.BLOCK_ENTITY_TYPE,
         WinterModule.id("gift_box"),
         FabricBlockEntityTypeBuilder.create(GiftBoxBlockEntity::new, new Block[]{WinterBlocks.GIFT_BOX}).build()
+    );
+    public static final BlockEntityType<WinterDecorBlockEntity> WINTER_DECOR = (BlockEntityType<WinterDecorBlockEntity>)Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        WinterModule.id("winter_decor"),
+        FabricBlockEntityTypeBuilder.create(WinterDecorBlockEntity::new, new Block[]{WinterBlocks.FESTIVE_GARLAND, WinterBlocks.FESTIVE_LANTERN, WinterBlocks.HOLIDAY_WREATH}).build()
     );
 
     public static void register() {

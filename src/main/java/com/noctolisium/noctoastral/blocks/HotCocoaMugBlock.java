@@ -15,7 +15,10 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -23,13 +26,14 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Кружка горячего какао (Модуль 09):
  * - До 3 кружек на блок (cups = 1..3), по 3 глотка в каждой (sips = 1..3)
  * - Глоток: +2 голода, +2.0 насыщения, мгновенно снимает обморожение, даёт эффект Согревания на 60 сек
  */
-public class HotCocoaMugBlock extends Block {
+public class HotCocoaMugBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty CUPS = IntegerProperty.create("cups", 1, 3);
     public static final IntegerProperty SIPS = IntegerProperty.create("sips", 1, 3);
@@ -102,5 +106,16 @@ public class HotCocoaMugBlock extends Block {
                     pos.getZ() + 0.5 + (rng.nextDouble() - 0.5) * 0.2,
                     0.0, 0.015, 0.0);
         }
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.INVISIBLE;
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new SimpleDecorBlockEntity(pos, state);
     }
 }

@@ -16,6 +16,7 @@ import com.noctolisium.noctoastral.winter.client.render.GiftBoxRenderer;
 import com.noctolisium.noctoastral.winter.client.render.HologramProjectorRenderer;
 import com.noctolisium.noctoastral.winter.client.render.SkyLanternRenderer;
 import com.noctolisium.noctoastral.winter.client.render.WinterClientEffects;
+import com.noctolisium.noctoastral.winter.client.render.WinterDecorRenderer;
 import com.noctolisium.noctoastral.winter.client.render.YearShardRenderer;
 import com.noctolisium.noctoastral.winter.item.YearShardItem;
 import com.noctolisium.noctoastral.winter.network.WinterNetworking;
@@ -76,6 +77,7 @@ public final class WinterModuleClient {
         registerBer("festive_snowman", FestiveSnowmanRenderer::new);
         registerBer("hologram_projector", HologramProjectorRenderer::new);
         registerBer("gift_box", GiftBoxRenderer::new);
+        registerBer("winter_decor", WinterDecorRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(WinterNetworking.WinterSyncPayload.TYPE, (payload, ctx) -> ctx.client().execute(() -> {
             WinterSeasonState.snowEverywhere = payload.snowEverywhere();
             WinterSeasonState.thawActive = payload.thawActive();
