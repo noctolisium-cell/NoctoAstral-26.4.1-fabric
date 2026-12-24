@@ -29,6 +29,18 @@ public class FestiveLanternBlock extends Block implements EntityBlock {
         return RenderShape.INVISIBLE;
     }
 
+    @Override
+    protected net.minecraft.world.InteractionResult useWithoutItem(
+        BlockState state,
+        net.minecraft.world.level.Level level,
+        BlockPos pos,
+        net.minecraft.world.entity.player.Player player,
+        net.minecraft.world.phys.BlockHitResult hit
+    ) {
+        WinterDecorBlockEntity.playChime(level, pos);
+        return net.minecraft.world.InteractionResult.SUCCESS;
+    }
+
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

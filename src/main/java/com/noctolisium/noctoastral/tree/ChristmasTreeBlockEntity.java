@@ -23,7 +23,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * На сервере не тикает (TPS = 0), хранит и синхронизирует ChristmasTreeConfig.
  */
 public class ChristmasTreeBlockEntity extends BlockEntity implements GeoBlockEntity {
-    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.custom_christmas_tree.idle");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private ChristmasTreeConfig config = ChristmasTreeConfig.classicPreset();
 
@@ -33,7 +33,8 @@ public class ChristmasTreeBlockEntity extends BlockEntity implements GeoBlockEnt
 
     @Override
     public void registerControllers(ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE_ANIM)));
+        controllers.add(new AnimationController<ChristmasTreeBlockEntity>("main", state -> state.setAndContinue(IDLE_ANIM))
+                .triggerableAnim("celebrate", RawAnimation.begin().thenPlay("animation.custom_christmas_tree.celebrate")));
     }
 
     @Override

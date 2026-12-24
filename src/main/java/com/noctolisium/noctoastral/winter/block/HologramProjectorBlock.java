@@ -21,6 +21,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import com.noctolisium.noctoastral.winter.item.YearShardItem;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+
 public class HologramProjectorBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 14.0, 14.0);
 
@@ -39,6 +43,27 @@ public class HologramProjectorBlock extends BaseEntityBlock {
     @Nullable
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new HologramProjectorBlockEntity(pos, state);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        boolean holdingShard = stack.getItem() instanceof YearShardItem shard
+                && shard.getElement() != YearShardItem.Element.CONSTELLATION;
+        if (!player.isShiftKeyDown() && !holdingShard) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        if (!level.isClientSide()
+            && level instanceof ServerLevel serverLevel
+            && player instanceof ServerPlayer sp
+            && level.getBlockEntity(pos) instanceof HologramProjectorBlockEntity hp) {
+            if (hp.tryForgeConstellation(serverLevel, sp)) {
+                sp.sendSystemMessage(Component.translatable("message.elayaplus_winter.constellation_forged"));
+            } else {
+                sp.sendSystemMessage(Component.translatable("message.elayaplus_winter.constellation_missing_shards"));
+            }
+        }
+        return InteractionResult.SUCCESS;
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {

@@ -120,6 +120,7 @@ public class ChristmasStockingBlock extends BaseEntityBlock {
                 player.sendSystemMessage(Component.literal("§7Носок пуст — возьмите предмет в руку, чтобы положить тайный подарок."));
                 return InteractionResult.SUCCESS;
             }
+            be.triggerAnim("main", "jingle");
             be.setStoredItem(held.copy(), player.getGameProfile().name());
             if (!player.isCreative()) {
                 player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -137,6 +138,7 @@ public class ChristmasStockingBlock extends BaseEntityBlock {
                 player.sendSystemMessage(Component.literal("§eВ носке уже лежит чей-то подарок. (Shift+ПКМ чтобы забрать)"));
                 return InteractionResult.SUCCESS;
             }
+            be.triggerAnim("main", "jingle");
             String sender = be.getSenderName();
             ItemStack gift = be.takeStoredItem();
             if (!player.getInventory().add(gift)) {

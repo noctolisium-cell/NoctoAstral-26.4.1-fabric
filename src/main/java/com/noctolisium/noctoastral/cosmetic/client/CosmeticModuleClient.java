@@ -7,6 +7,7 @@ import com.noctolisium.noctoastral.blocks.WinterMusicBoxBlockEntity;
 import com.noctolisium.noctoastral.blocks.client.ChristmasTreeGeoRenderer;
 import com.noctolisium.noctoastral.blocks.client.CrateMonumentGeoRenderer;
 import com.noctolisium.noctoastral.blocks.client.DecorBlockGeoRenderer;
+import com.noctolisium.noctoastral.blocks.client.IcePedestalGeoRenderer;
 import com.noctolisium.noctoastral.blocks.client.SimpleDecorGeoRenderer;
 import com.noctolisium.noctoastral.core.NoctoAstralMod;
 import com.noctolisium.noctoastral.cosmetic.network.CosmeticNetworking;
@@ -50,7 +51,7 @@ public final class CosmeticModuleClient {
         registerBer("christmas_tree", ChristmasTreeGeoRenderer::new);
         registerBer("christmas_stocking", ctx -> new DecorBlockGeoRenderer<ChristmasStockingBlockEntity>(ctx, "christmas_stocking"));
         registerBer("winter_music_box", ctx -> new DecorBlockGeoRenderer<WinterMusicBoxBlockEntity>(ctx, "winter_music_box"));
-        registerBer("ice_pedestal", ctx -> new DecorBlockGeoRenderer<IcePedestalBlockEntity>(ctx, "ice_pedestal"));
+        registerBer("ice_pedestal", IcePedestalGeoRenderer::new);
         registerBer("simple_decor", SimpleDecorGeoRenderer::new);
 
         ClientPlayNetworking.registerGlobalReceiver(CosmeticNetworking.SyncCosmeticRegistryPayload.TYPE, (payload, ctx) ->

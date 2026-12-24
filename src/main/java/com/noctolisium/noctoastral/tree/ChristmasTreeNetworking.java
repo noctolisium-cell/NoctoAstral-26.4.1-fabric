@@ -49,6 +49,7 @@ public final class ChristmasTreeNetworking {
                 if (player.blockPosition().distSqr(payload.pos()) > 64.0) return; // дистанция <= 8 блоков
                 if (player.level().getBlockEntity(payload.pos()) instanceof ChristmasTreeBlockEntity be) {
                     be.setConfig(payload.config());
+                    be.triggerAnim("main", "celebrate");
                     WinterAchievementTracker.onCustomizedDecor(player);
                 }
             });

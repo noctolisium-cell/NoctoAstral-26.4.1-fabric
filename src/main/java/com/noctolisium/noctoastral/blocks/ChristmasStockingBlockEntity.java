@@ -17,7 +17,8 @@ import net.minecraft.world.level.storage.ValueOutput;
  * BlockEntity Новогоднего носка (Модуль 09): 1 слот тайного подарка, владелец и имя дарителя.
  */
 public class ChristmasStockingBlockEntity extends BlockEntity implements GeoBlockEntity {
-    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.christmas_stocking.idle");
+    private static final RawAnimation JINGLE_ANIM = RawAnimation.begin().thenPlay("animation.christmas_stocking.jingle");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private ItemStack storedItem = ItemStack.EMPTY;
     private String ownerUuid = "";
@@ -29,7 +30,8 @@ public class ChristmasStockingBlockEntity extends BlockEntity implements GeoBloc
 
     @Override
     public void registerControllers(ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE_ANIM)));
+        controllers.add(new AnimationController<ChristmasStockingBlockEntity>("main", state -> state.setAndContinue(IDLE_ANIM))
+                .triggerableAnim("jingle", JINGLE_ANIM));
     }
 
     @Override

@@ -105,6 +105,30 @@ public final class ModCreativeTab {
                             output.accept(new ItemStack(com.noctolisium.noctoastral.blocks.ModBlocks.FESTIVE_CARPET_BLUE_SILVER));
                             output.accept(new ItemStack(com.noctolisium.noctoastral.blocks.ModBlocks.FESTIVE_CARPET_PINE));
 
+                            // Ветка Atum 2 (показывается только при наличии микро-мода atum_unlocker)
+                            if (com.noctolisium.noctoastral.atum.AtumModule.isUnlocked()) {
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.STRANGE_SAND));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.LIMESTONE));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.LIMESTONE_BRICKS));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.LIMESTONE_BRICKS_CARVED));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.LIMESTONE_BRICKS_CRACKED));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.LIMESTONE_PILLAR));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.KHNUMITE_BLOCK));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.ALABASTER));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.PORPHYRY));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.FERTILE_SOIL));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.NEBU_ORE));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.NEBU_BLOCK));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.PALM_LOG));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.PALM_LEAVES));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumBlocks.DEADWOOD_LOG));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumItems.NEBU_DROP));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumItems.NEBU_INGOT));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumItems.SCARAB));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumItems.KHNUMITE));
+                                output.accept(new ItemStack(com.noctolisium.noctoastral.atum.AtumItems.DATE));
+                            }
+
                             // Custom mob spawn eggs
                             output.accept(new ItemStack(ModEntities.NETHER_CREEPER_SPAWN_EGG));
                             output.accept(new ItemStack(ModEntities.END_CREEPER_SPAWN_EGG));

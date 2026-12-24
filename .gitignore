@@ -20,3 +20,24 @@ hs_err_pid*
 replay_pid*
 .DS_Store
 Thumbs.db
+
+# Atum 2 (conserved experimental module — do not commit or push)
+src/main/java/com/noctolisium/noctoastral/atum/
+src/main/resources/resourcepacks/atum_desert_experimental/
+src/main/resources/assets/noctostarsiege/blockstates/atum_*.json
+src/main/resources/assets/noctostarsiege/items/atum_*.json
+src/main/resources/assets/noctostarsiege/models/block/atum_*.json
+src/main/resources/assets/noctostarsiege/models/item/atum_*.json
+src/main/resources/assets/noctostarsiege/textures/block/atum_*.png
+src/main/resources/assets/noctostarsiege/textures/block/atum_*.png.mcmeta
+src/main/resources/assets/noctostarsiege/textures/item/atum_*.png
+src/main/resources/assets/noctostarsiege/textures/item/atum_*.png.mcmeta
+src/main/resources/assets/noctostarsiege/textures/entity/atum/
+src/main/resources/data/noctostarsiege/loot_table/blocks/atum_*.json
+src/main/resources/data/noctostarsiege/loot_table/entities/atum_*.json
+src/main/resources/data/noctostarsiege/recipe/atum_*.json
+src/main/resources/data/noctostarsiege/atum_templates/
+atum_resources/
+atum_unlocker/
+atum-unlocker-*.jar
+*atum*.zip

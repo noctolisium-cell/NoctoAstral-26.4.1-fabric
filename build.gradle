@@ -92,9 +92,17 @@ dependencies {
 }
 
 processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
+
+    def atumResDir = file("atum_resources")
+    if (atumResDir.exists()) {
+        fileTree(atumResDir).matching { include "*.zip" }.files.sort().each { zipFile ->
+            from(zipTree(zipFile))
+        }
+    }
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version,

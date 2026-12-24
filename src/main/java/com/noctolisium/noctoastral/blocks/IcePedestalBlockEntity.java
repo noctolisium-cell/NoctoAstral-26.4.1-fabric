@@ -22,7 +22,8 @@ import net.minecraft.world.level.storage.ValueOutput;
  * BlockEntity Ледяного пьедестала (Модуль 09): хранит 1 демонстрационный предмет.
  */
 public class IcePedestalBlockEntity extends BlockEntity implements GeoBlockEntity {
-    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.ice_pedestal.idle");
+    private static final RawAnimation SHIMMER_ANIM = RawAnimation.begin().thenPlay("animation.ice_pedestal.shimmer");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private ItemStack displayedItem = ItemStack.EMPTY;
 
@@ -32,7 +33,14 @@ public class IcePedestalBlockEntity extends BlockEntity implements GeoBlockEntit
 
     @Override
     public void registerControllers(ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE_ANIM)));
+        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE_ANIM))
+                .triggerableAnim("shimmer", SHIMMER_ANIM));
+    }
+
+    public void playShimmer() {
+        if (level != null && !level.isClientSide()) {
+            this.triggerAnim("main", "shimmer");
+        }
     }
 
     @Override
@@ -49,19 +57,27 @@ public class IcePedestalBlockEntity extends BlockEntity implements GeoBlockEntit
         setChanged();
         if (level != null && !level.isClientSide()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
         }
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        this.displayedItem = input.read("displayed_item", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        boolean hasItem = input.getBooleanOr("has_item", true);
+        if (!hasItem) {
+            this.displayedItem = ItemStack.EMPTY;
+        } else {
+            this.displayedItem = input.read("displayed_item", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        }
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        if (!displayedItem.isEmpty()) {
+        boolean hasItem = !displayedItem.isEmpty();
+        output.putBoolean("has_item", hasItem);
+        if (hasItem) {
             output.store("displayed_item", ItemStack.CODEC, displayedItem);
         }
     }

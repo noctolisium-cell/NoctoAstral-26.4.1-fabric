@@ -79,6 +79,8 @@ public final class NoctoAstralClient implements ClientModInitializer {
         WinterModuleClient.init();
         // Ядро 3D-косметики и гардероба (клиент)
         CosmeticModuleClient.init();
+        // Отдельная экспериментальная ветка Atum 2 (клиент)
+        com.noctolisium.noctoastral.atum.client.AtumClient.init();
 
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             if (stack.getItem() instanceof EternitysBaneItem) {

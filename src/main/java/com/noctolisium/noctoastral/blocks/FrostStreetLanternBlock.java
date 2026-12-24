@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -24,6 +25,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -50,6 +54,24 @@ public class FrostStreetLanternBlock extends Block implements EntityBlock {
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
     public static final EnumProperty<FireType> FIRE_TYPE = EnumProperty.create("fire_type", FireType.class);
 
+    // Точные хитбоксы под 3-блоковую модель v8 (Y = 0..46.8):
+    // нижний постамент + узкий столб + верхний фонарь с крышей и шпилем
+    private static final VoxelShape LOWER_SHAPE = Shapes.or(
+            Block.box(3.5, 0.0, 3.5, 12.5, 6.5, 12.5),
+            Block.box(5.0, 6.5, 5.0, 11.0, 10.5, 11.0),
+            Block.box(6.5, 10.5, 6.5, 9.5, 16.0, 9.5)
+    );
+    private static final VoxelShape MIDDLE_SHAPE = Shapes.or(
+            Block.box(6.5, 0.0, 6.5, 9.5, 16.0, 9.5),
+            Block.box(5.25, 3.5, 5.25, 10.75, 9.0, 10.75),
+            Block.box(5.5, 12.0, 5.5, 10.5, 16.0, 10.5)
+    );
+    private static final VoxelShape UPPER_SHAPE = Shapes.or(
+            Block.box(4.0, 0.0, 4.0, 12.0, 10.5, 12.0),
+            Block.box(3.0, 10.5, 3.0, 13.0, 13.0, 13.0),
+            Block.box(6.5, 13.0, 6.5, 9.5, 15.0, 9.5)
+    );
+
     public FrostStreetLanternBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any()
@@ -61,6 +83,15 @@ public class FrostStreetLanternBlock extends Block implements EntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, PART, FIRE_TYPE);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return switch (state.getValue(PART)) {
+            case LOWER -> LOWER_SHAPE;
+            case MIDDLE -> MIDDLE_SHAPE;
+            case UPPER -> UPPER_SHAPE;
+        };
     }
 
     @Override
@@ -99,15 +130,14 @@ public class FrostStreetLanternBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         FireType target = null;
-        if (held.is(Items.ICE) || held.is(Items.PACKED_ICE) || held.is(Items.BLUE_ICE) || held.is(Items.SNOWBALL)) {
+        if (stack.is(Items.ICE) || stack.is(Items.PACKED_ICE) || stack.is(Items.BLUE_ICE) || stack.is(Items.SNOWBALL)) {
             target = FireType.ICE_BLUE;
-        } else if (held.is(Items.FLINT_AND_STEEL) || held.is(Items.TORCH) || held.is(Items.COAL) || held.is(Items.CHARCOAL)) {
+        } else if (stack.is(Items.FLINT_AND_STEEL) || stack.is(Items.TORCH) || stack.is(Items.COAL) || stack.is(Items.CHARCOAL)) {
             target = FireType.WARM_GOLD;
         }
-        if (target == null) return InteractionResult.PASS;
+        if (target == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         if (!level.isClientSide()) {
             BlockPos base = switch (state.getValue(PART)) {
@@ -122,6 +152,7 @@ public class FrostStreetLanternBlock extends Block implements EntityBlock {
                     level.setBlock(p, s.setValue(FIRE_TYPE, target), 3);
                 }
             }
+            SimpleDecorBlockEntity.playAction(level, base);
             level.playSound(null, base.above(2),
                     target == FireType.ICE_BLUE ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.FIRECHARGE_USE,
                     SoundSource.BLOCKS, 0.7f, 1.2f);

@@ -1,5 +1,6 @@
 package com.noctolisium.noctoastral.core;
 
+import com.noctolisium.noctoastral.atum.AtumModule;
 import com.noctolisium.noctoastral.cosmetic.CosmeticModule;
 import com.noctolisium.noctoastral.elaya.ElayaModule;
 import com.noctolisium.noctoastral.winter.WinterModule;
@@ -48,6 +49,8 @@ public final class NoctoAstralMod implements ModInitializer {
         ElayaModule.init();
         // Отдельная ветка ElayaPlus: Winter
         WinterModule.init();
+        // Отдельная экспериментальная ветка: порт пустыни Atum 2 (тестовый набор данных)
+        AtumModule.init();
         // Ядро 3D-косметики, сундуков, доната и декора NoctoStarSiege (Модули 01–09)
         CosmeticModule.init();
         // Единая команда /noctocomand (замена всех /function)

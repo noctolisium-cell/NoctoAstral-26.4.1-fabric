@@ -44,6 +44,7 @@ public class SnowGlobeBlock extends Block implements EntityBlock {
             long now = sl.getGameTime();
             long last = COOLDOWNS.getOrDefault(pos, -100L);
             if (now - last < 40L) return InteractionResult.SUCCESS;
+            SimpleDecorBlockEntity.playAction(level, pos);
             COOLDOWNS.put(pos.immutable(), now);
 
             sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.9f, 1.75f);

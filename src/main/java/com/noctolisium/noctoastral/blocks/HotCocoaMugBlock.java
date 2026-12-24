@@ -80,6 +80,7 @@ public class HotCocoaMugBlock extends Block implements EntityBlock {
 
         // Глоток горячего какао
         if (!level.isClientSide()) {
+            SimpleDecorBlockEntity.playAction(level, pos);
             player.getFoodData().eat(2, 2.0f);
             player.setTicksFrozen(0);
             player.addEffect(new MobEffectInstance(ModStatusEffects.WARMTH, 20 * 60, 0));

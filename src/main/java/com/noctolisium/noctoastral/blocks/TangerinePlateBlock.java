@@ -46,6 +46,7 @@ public class TangerinePlateBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {
+            SimpleDecorBlockEntity.playAction(level, pos);
             player.getFoodData().eat(2, 1.5f);
             player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 20, 0));
             level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.8f, 1.1f);
