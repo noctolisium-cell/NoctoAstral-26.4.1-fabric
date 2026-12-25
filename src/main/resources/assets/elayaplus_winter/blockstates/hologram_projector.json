@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "hanging=false": {
+      "model": "elayaplus_winter:block/hologram_projector"
+    },
+    "hanging=true": {
       "model": "elayaplus_winter:block/hologram_projector"
     }
   }

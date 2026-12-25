@@ -4,16 +4,258 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": ["gui", "ground", "fixed"],
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "head"
+        ],
         "model": {
           "type": "minecraft:model",
-          "model": "noctostarsiege:item/eternitys_bane_inventory"
+          "model": "noctostarsiege:item/eternitys_bane"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "noctostarsiege:item/eternitys_bane"
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:cooldown",
+      "entries": [
+        {
+          "threshold": 1e-05,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_32"
+          }
+        },
+        {
+          "threshold": 0.030303,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_31"
+          }
+        },
+        {
+          "threshold": 0.0606061,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_30"
+          }
+        },
+        {
+          "threshold": 0.0909091,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_29"
+          }
+        },
+        {
+          "threshold": 0.1212121,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_28"
+          }
+        },
+        {
+          "threshold": 0.1515152,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_27"
+          }
+        },
+        {
+          "threshold": 0.1818182,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_26"
+          }
+        },
+        {
+          "threshold": 0.2121212,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_25"
+          }
+        },
+        {
+          "threshold": 0.2424242,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_24"
+          }
+        },
+        {
+          "threshold": 0.2727273,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_23"
+          }
+        },
+        {
+          "threshold": 0.3030303,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_22"
+          }
+        },
+        {
+          "threshold": 0.3333333,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_21"
+          }
+        },
+        {
+          "threshold": 0.3636364,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_20"
+          }
+        },
+        {
+          "threshold": 0.3939394,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_19"
+          }
+        },
+        {
+          "threshold": 0.4242424,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_18"
+          }
+        },
+        {
+          "threshold": 0.4545455,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_17"
+          }
+        },
+        {
+          "threshold": 0.4848485,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_16"
+          }
+        },
+        {
+          "threshold": 0.5151515,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_15"
+          }
+        },
+        {
+          "threshold": 0.5454545,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_14"
+          }
+        },
+        {
+          "threshold": 0.5757576,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_13"
+          }
+        },
+        {
+          "threshold": 0.6060606,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_12"
+          }
+        },
+        {
+          "threshold": 0.6363636,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_11"
+          }
+        },
+        {
+          "threshold": 0.6666667,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_10"
+          }
+        },
+        {
+          "threshold": 0.6969697,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_09"
+          }
+        },
+        {
+          "threshold": 0.7272727,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_08"
+          }
+        },
+        {
+          "threshold": 0.7575758,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_07"
+          }
+        },
+        {
+          "threshold": 0.7878788,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_06"
+          }
+        },
+        {
+          "threshold": 0.8181818,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_05"
+          }
+        },
+        {
+          "threshold": 0.8484848,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_04"
+          }
+        },
+        {
+          "threshold": 0.8787879,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_03"
+          }
+        },
+        {
+          "threshold": 0.9090909,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_02"
+          }
+        },
+        {
+          "threshold": 0.9393939,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_01"
+          }
+        },
+        {
+          "threshold": 0.969697,
+          "model": {
+            "type": "minecraft:model",
+            "model": "noctostarsiege:item/eternitys_bane/reap_00"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "noctostarsiege:item/eternitys_bane"
+      }
     }
   }
 }

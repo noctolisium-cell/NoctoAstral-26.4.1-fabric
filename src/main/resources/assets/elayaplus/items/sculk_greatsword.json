@@ -1,1 +1,261 @@
-{"model":{"type":"minecraft:condition","property":"minecraft:using_item","on_true":{"type":"minecraft:model","model":"elayaplus:item/sculk_greatsword_active"},"on_false":{"type":"minecraft:model","model":"elayaplus:item/sculk_greatsword"}}}
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "head"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "elayaplus:item/sculk_greatsword"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:cooldown",
+      "entries": [
+        {
+          "threshold": 0.8821429,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_32"
+          }
+        },
+        {
+          "threshold": 0.8857143,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_31"
+          }
+        },
+        {
+          "threshold": 0.8892857,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_30"
+          }
+        },
+        {
+          "threshold": 0.8928571,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_29"
+          }
+        },
+        {
+          "threshold": 0.8964286,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_28"
+          }
+        },
+        {
+          "threshold": 0.9,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_27"
+          }
+        },
+        {
+          "threshold": 0.9035714,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_26"
+          }
+        },
+        {
+          "threshold": 0.9071429,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_25"
+          }
+        },
+        {
+          "threshold": 0.9107143,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_24"
+          }
+        },
+        {
+          "threshold": 0.9142857,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_23"
+          }
+        },
+        {
+          "threshold": 0.9178571,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_22"
+          }
+        },
+        {
+          "threshold": 0.9214286,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_21"
+          }
+        },
+        {
+          "threshold": 0.925,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_20"
+          }
+        },
+        {
+          "threshold": 0.9285714,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_19"
+          }
+        },
+        {
+          "threshold": 0.9321429,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_18"
+          }
+        },
+        {
+          "threshold": 0.9357143,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_17"
+          }
+        },
+        {
+          "threshold": 0.9392857,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_16"
+          }
+        },
+        {
+          "threshold": 0.9428571,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_15"
+          }
+        },
+        {
+          "threshold": 0.9464286,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_14"
+          }
+        },
+        {
+          "threshold": 0.95,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_13"
+          }
+        },
+        {
+          "threshold": 0.9535714,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_12"
+          }
+        },
+        {
+          "threshold": 0.9571429,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_11"
+          }
+        },
+        {
+          "threshold": 0.9607143,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_10"
+          }
+        },
+        {
+          "threshold": 0.9642857,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_09"
+          }
+        },
+        {
+          "threshold": 0.9678571,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_08"
+          }
+        },
+        {
+          "threshold": 0.9714286,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_07"
+          }
+        },
+        {
+          "threshold": 0.975,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_06"
+          }
+        },
+        {
+          "threshold": 0.9785714,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_05"
+          }
+        },
+        {
+          "threshold": 0.9821429,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_04"
+          }
+        },
+        {
+          "threshold": 0.9857143,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_03"
+          }
+        },
+        {
+          "threshold": 0.9892857,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_02"
+          }
+        },
+        {
+          "threshold": 0.9928571,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_01"
+          }
+        },
+        {
+          "threshold": 0.9964286,
+          "model": {
+            "type": "minecraft:model",
+            "model": "elayaplus:item/sculk_greatsword/resonate_00"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "elayaplus:item/sculk_greatsword"
+      }
+    }
+  }
+}

@@ -112,48 +112,75 @@ public class CosmeticPlayerFeatureRenderer extends RenderLayer<AvatarRenderState
                 if ("floating_head".equals(anchor)) {
                     float bob = (float) Math.sin((state.ageInTicks) * 0.12F) * 0.04F;
                     poseStack.translate(0.0F, -0.58F + bob, 0.0F);
+                } else {
+                    // Смещаем точку опоры от шеи к центру головы (-4/16 вверх), с точной подгонкой старых высоких шапок
+                    String geoPath = model.geo() != null ? model.geo().getPath() : "";
+                    float headY = -0.25F;
+                    if (geoPath.contains("fur_winter_ushanka")) {
+                        headY = -0.02F; // -3.7 px вниз: ушанка глубоко садится на лоб над бровями, уши до подбородка
+                    } else if (geoPath.contains("santa_hat")) {
+                        headY = -0.20F; // -0.8 px вниз: колпак плотнее садится на голову
+                    }
+                    poseStack.translate(0.0F, headY, 0.0F);
                 }
             }
             case "pelvis" -> {
                 parentModel.body.translateAndRotate(poseStack);
-                if (state.isCrouching) {
-                    poseStack.translate(0.0F, 0.68F, 0.18F);
-                    poseStack.rotateDegrees(Axis.XP, -20.0F);
+                if (slot == CosmeticSlot.TAIL) {
+                    // Хвосты смоделированы с корнем на y=6.6..8.0: опускаем на поясницу и выводим за спину
+                    if (state.isCrouching) {
+                        poseStack.translate(0.0F, 1.06F, 0.30F);
+                        poseStack.rotateDegrees(Axis.XP, 20.0F);
+                    } else {
+                        poseStack.translate(0.0F, 1.12F, 0.22F);
+                    }
                 } else {
-                    poseStack.translate(0.0F, 0.72F, 0.12F);
+                    if (state.isCrouching) {
+                        poseStack.translate(0.0F, 0.68F, 0.14F);
+                        poseStack.rotateDegrees(Axis.XP, 20.0F);
+                    } else {
+                        poseStack.translate(0.0F, 0.72F, 0.0F);
+                    }
                 }
             }
             case "shoulder_left" -> {
                 parentModel.body.translateAndRotate(poseStack);
-                poseStack.translate(0.38F, -0.05F, 0.0F);
+                poseStack.translate(0.38F, -0.02F, 0.0F);
             }
             case "shoulder_right" -> {
                 parentModel.body.translateAndRotate(poseStack);
-                poseStack.translate(-0.38F, -0.05F, 0.0F);
+                poseStack.translate(-0.38F, -0.02F, 0.0F);
             }
             case "floating_body" -> {
                 parentModel.body.translateAndRotate(poseStack);
                 float bob = (float) Math.sin((state.ageInTicks) * 0.10F) * 0.05F;
-                poseStack.translate(0.0F, 0.25F + bob, 0.25F);
+                poseStack.translate(0.0F, 0.45F + bob, 0.10F);
             }
             default -> {
                 parentModel.body.translateAndRotate(poseStack);
-                if (slot == CosmeticSlot.BACK && state.isCrouching) {
-                    poseStack.translate(0.0F, 0.05F, 0.08F);
+                if (slot == CosmeticSlot.BACK) {
+                    boolean isWreath = model.geo() != null && model.geo().getPath().contains("winter_back_wreath");
+                    float backZ = state.isCrouching ? 0.22F : 0.16F;
+                    poseStack.translate(0.0F, isWreath ? 0.74F : 0.65F, backZ);
+                    if (isWreath) {
+                        poseStack.scale(0.66F, 0.66F, 0.66F);
+                    }
+                } else if (slot == CosmeticSlot.NECK) {
+                    poseStack.translate(0.0F, 0.65F, 0.0F);
                 } else if (slot == CosmeticSlot.TAIL) {
-                    poseStack.translate(0.0F, state.isCrouching ? 0.68F : 0.72F, state.isCrouching ? 0.18F : 0.12F);
+                    poseStack.translate(0.0F, state.isCrouching ? 1.06F : 1.12F, state.isCrouching ? 0.30F : 0.22F);
                 }
             }
         }
 
-        // Инвертируем ось Y из координат EntityModel в координаты GeckoLib
+        // Инвертируем X и Y (сохраняя определитель +1), чтобы -Z оставался лицом, а +Z — спиной/хвостом
         poseStack.translate(model.offsetX(), model.offsetY(), model.offsetZ());
         if (model.rotX() != 0f) poseStack.rotateDegrees(Axis.XP, model.rotX());
         if (model.rotY() != 0f) poseStack.rotateDegrees(Axis.YP, model.rotY());
         if (model.rotZ() != 0f) poseStack.rotateDegrees(Axis.ZP, model.rotZ());
 
         float scale = model.scale() > 0f ? model.scale() : 1.0f;
-        poseStack.scale(scale, -scale, -scale);
+        poseStack.scale(-scale, -scale, scale);
     }
 
     private static CosmeticAnimatable.MotionState resolveMotionState(Player player, AvatarRenderState state) {

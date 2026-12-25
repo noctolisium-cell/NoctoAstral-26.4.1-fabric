@@ -34,11 +34,13 @@ public final class WinterClientEffects {
 
     public static void clearRemoteCosmetics() {
         REMOTE_COSMETICS.clear();
+        WinterSeasonState.updateClientDimension(false);
     }
 
     public static void onClientTick(Minecraft mc) {
         LocalPlayer self = mc.player;
         ClientLevel level = mc.level;
+        WinterSeasonState.updateClientDimension(level != null && level.dimension().equals(Level.OVERWORLD));
         if (self != null && level != null && !mc.isPaused()) {
             boolean firstPerson = mc.options.getCameraType().isFirstPerson();
 

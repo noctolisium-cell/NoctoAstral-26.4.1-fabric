@@ -5,8 +5,9 @@ import com.noctolisium.noctoastral.winter.network.WinterNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -18,69 +19,77 @@ public class HologramEditorScreen extends Screen {
     private static final Identifier ICO_CLOSE = WinterModule.id("textures/gui/icon_close.png");
     private static final String[] COLORS = new String[]{"Ледяной сапфир", "Золотой янтарь", "Аметист заката", "Северное сияние"};
     private static final int[] GLOW_COLS = new int[]{-11087105, -15274, -4031233, -10947912};
+    private static final int KEY_ENTER = 257;
+    private static final int KEY_KP_ENTER = 335;
+
     private final BlockPos pos;
     private int colorIndex;
     private final String initialText;
-    private EditBox textInput;
+    private MultiLineEditBox textInput;
 
-    public HologramEditorScreen(BlockPos var1, int var2, String var3) {
+    public HologramEditorScreen(BlockPos pos, int colorIndex, String initialText) {
         super(Component.literal("Проектор Звёздной Голограммы"));
-        this.pos = var1;
-        this.colorIndex = Math.floorMod(var2, COLORS.length);
-        this.initialText = var3 != null ? var3 : "";
+        this.pos = pos;
+        this.colorIndex = Math.floorMod(colorIndex, COLORS.length);
+        this.initialText = initialText != null ? initialText : "";
     }
 
+    @Override
     protected void init() {
         this.clearWidgets();
-        int var1 = Math.min(340, this.width - 16);
-        int var2 = Math.min(220, this.height - 16);
-        int var3 = (this.width - var1) / 2;
-        int var4 = (this.height - var2) / 2;
-        int var5 = var1 - 56;
-        int var6 = var3 + 28;
-        this.textInput = new EditBox(this.font, var6, var4 + 72, var5, 22, Component.literal("Текст голограммы"));
-        this.textInput.setMaxLength(64);
+        int panelW = Math.min(340, this.width - 16);
+        int panelH = Math.min(252, this.height - 16);
+        int panelX = (this.width - panelW) / 2;
+        int panelY = (this.height - panelH) / 2;
+        int innerW = panelW - 56;
+        int innerX = panelX + 28;
+
+        this.textInput = MultiLineEditBox.builder()
+            .setX(innerX)
+            .setY(panelY + 64)
+            .setPlaceholder(Component.literal("Введите текст..."))
+            .build(this.font, innerW, 56, Component.literal("Текст голограммы"));
+        this.textInput.setCharacterLimit(160);
+        this.textInput.setLineLimit(5);
         this.textInput.setValue(this.initialText);
         this.addRenderableWidget(this.textInput);
+        this.setInitialFocus(this.textInput);
+
         this.addRenderableWidget(
             new FestiveButton(
-                var6,
-                var4 + 104,
-                var5,
+                innerX,
+                panelY + 130,
+                innerW - 24,
                 24,
                 Component.literal("Свечение: " + COLORS[this.colorIndex]),
                 this.font,
                 FestiveButton.Style.WOOD,
                 ICO_HOLO,
                 false,
-                var1x -> {
+                btn -> {
                     this.colorIndex = (this.colorIndex + 1) % COLORS.length;
-                    var1x.setMessage(Component.literal("Свечение: " + COLORS[this.colorIndex]));
+                    btn.setMessage(Component.literal("Свечение: " + COLORS[this.colorIndex]));
                 }
             )
         );
         this.addRenderableWidget(
             new FestiveButton(
-                var6,
-                var4 + 136,
-                var5,
+                innerX,
+                panelY + 162,
+                innerW,
                 26,
                 Component.literal("Применить и зажечь кристалл"),
                 this.font,
                 FestiveButton.Style.ACCENT,
                 ICO_AURA,
                 false,
-                var1x -> {
-                    String var2x = this.textInput != null ? this.textInput.getValue() : "";
-                    ClientPlayNetworking.send(new WinterNetworking.UpdateBlockGuiPayload("hologram", this.pos, this.colorIndex, 0, var2x, true));
-                    this.onClose();
-                }
+                btn -> this.applyAndClose()
             )
         );
         this.addRenderableWidget(
             new FestiveButton(
-                var3 + var1 / 2 - 52,
-                var4 + var2 - 32,
+                panelX + panelW / 2 - 52,
+                panelY + panelH - 32,
                 104,
                 22,
                 Component.literal("Отмена"),
@@ -88,31 +97,52 @@ public class HologramEditorScreen extends Screen {
                 FestiveButton.Style.WOOD,
                 ICO_CLOSE,
                 false,
-                var1x -> this.onClose()
+                btn -> this.onClose()
             )
         );
     }
 
-    public void extractRenderState(GuiGraphicsExtractor var1) {
-        var1.fill(0, 0, this.width, this.height, -1878257120);
-        int var2 = Math.min(340, this.width - 16);
-        int var3 = Math.min(220, this.height - 16);
-        int var4 = (this.width - var2) / 2;
-        int var5 = (this.height - var3) / 2;
-        var1.blit(GuiPipeline.TEXTURED, DIALOG_PANEL, var4, var5, 0.0F, 0.0F, var2, var3, var2, var3);
-        int var6 = var4 + var2 / 2;
-        var1.centeredText(this.font, this.title, var6, var5 + 24, -3908);
-        int var7 = this.font.width(this.title);
-        var1.blit(GuiPipeline.TEXTURED, ICO_HOLO, var6 - var7 / 2 - 20, var5 + 20, 0.0F, 0.0F, 14, 14, 14, 14);
-        var1.blit(GuiPipeline.TEXTURED, ICO_HOLO, var6 + var7 / 2 + 6, var5 + 20, 0.0F, 0.0F, 14, 14, 14, 14);
-        var1.text(this.font, "Надпись над проектором:", var4 + 28, var5 + 59, -6502);
-        int var8 = var4 + var2 - 42;
-        int var9 = var5 + 108;
-        var1.fill(var8 - 1, var9 - 1, var8 + 17, var9 + 17, -8062);
-        var1.fill(var8, var9, var8 + 16, var9 + 16, GLOW_COLS[this.colorIndex]);
-        super.extractRenderState(var1);
+    private void applyAndClose() {
+        String value = this.textInput != null ? this.textInput.getValue() : "";
+        ClientPlayNetworking.send(new WinterNetworking.UpdateBlockGuiPayload("hologram", this.pos, this.colorIndex, 0, value, true));
+        this.onClose();
     }
 
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (this.textInput != null && this.getFocused() == this.textInput
+                && (event.key() == KEY_ENTER || event.key() == KEY_KP_ENTER)) {
+            if (event.hasShiftDown()) {
+                return this.textInput.keyPressed(new KeyEvent(event.key(), 0, 0, false));
+            }
+            this.applyAndClose();
+            return true;
+        }
+        return super.keyPressed(event);
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        graphics.fill(0, 0, this.width, this.height, -1878257120);
+        int panelW = Math.min(340, this.width - 16);
+        int panelH = Math.min(252, this.height - 16);
+        int panelX = (this.width - panelW) / 2;
+        int panelY = (this.height - panelH) / 2;
+        graphics.blit(GuiPipeline.TEXTURED, DIALOG_PANEL, panelX, panelY, 0.0F, 0.0F, panelW, panelH, panelW, panelH);
+        int centerX = panelX + panelW / 2;
+        graphics.centeredText(this.font, this.title, centerX, panelY + 22, -3908);
+        int titleW = this.font.width(this.title);
+        graphics.blit(GuiPipeline.TEXTURED, ICO_HOLO, centerX - titleW / 2 - 20, panelY + 18, 0.0F, 0.0F, 14, 14, 14, 14);
+        graphics.blit(GuiPipeline.TEXTURED, ICO_HOLO, centerX + titleW / 2 + 6, panelY + 18, 0.0F, 0.0F, 14, 14, 14, 14);
+        graphics.text(this.font, "Надпись (Shift+Enter — перенос):", panelX + 28, panelY + 51, -6502);
+        super.extractRenderState(graphics);
+        int swatchX = panelX + panelW - 46;
+        int swatchY = panelY + 134;
+        graphics.fill(swatchX - 1, swatchY - 1, swatchX + 17, swatchY + 17, -8062);
+        graphics.fill(swatchX, swatchY, swatchX + 16, swatchY + 16, GLOW_COLS[this.colorIndex]);
+    }
+
+    @Override
     public boolean isPauseScreen() {
         return false;
     }

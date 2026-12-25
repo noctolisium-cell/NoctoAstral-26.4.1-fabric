@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "noctostarsiege",
+  "id": "noctoastral",
   "provides": [
+    "noctostarsiege",
     "epicsiege",
     "elayaplus",
     "elayaplus_winter"

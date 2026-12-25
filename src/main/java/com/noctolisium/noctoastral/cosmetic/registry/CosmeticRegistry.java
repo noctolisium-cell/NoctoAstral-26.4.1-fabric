@@ -27,7 +27,7 @@ import java.util.Map;
  * Загружает data/<ns>/cosmetics/**\/*.json на сервере и синхронизируется с клиентами.
  */
 public final class CosmeticRegistry {
-    private static final Logger LOGGER = LoggerFactory.getLogger("NoctoStarSiege-Cosmetics");
+    private static final Logger LOGGER = LoggerFactory.getLogger("NoctoAstral-Cosmetics");
 
     private static volatile Map<Identifier, CosmeticDefinition> definitions = Collections.emptyMap();
     private static volatile List<CosmeticDefinition> allList = List.of();

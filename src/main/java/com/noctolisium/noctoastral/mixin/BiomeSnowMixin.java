@@ -21,7 +21,7 @@ public class BiomeSnowMixin {
         cancellable = true
     )
     private void elayaplus$forceHasPrecipitation(CallbackInfoReturnable<Boolean> cir) {
-        if ((WinterSeasonState.isSnowEverywhereEffective() && !WinterSeasonState.thawActive)) {
+        if (WinterSeasonState.isSnowEverywhereEffectiveForBiome((Biome) (Object) this)) {
             cir.setReturnValue(true);
         }
     }
@@ -32,7 +32,7 @@ public class BiomeSnowMixin {
         cancellable = true
     )
     private void elayaplus$forceSnowPrecipitation(BlockPos pos, int seaLevel, CallbackInfoReturnable<Precipitation> cir) {
-        if ((WinterSeasonState.isSnowEverywhereEffective() && !WinterSeasonState.thawActive)) {
+        if (WinterSeasonState.isSnowEverywhereEffectiveForBiome((Biome) (Object) this)) {
             cir.setReturnValue(Precipitation.SNOW);
         }
     }
@@ -43,7 +43,7 @@ public class BiomeSnowMixin {
         cancellable = true
     )
     private void elayaplus$forceColdEnough(BlockPos pos, int seaLevel, CallbackInfoReturnable<Boolean> cir) {
-        if ((WinterSeasonState.isSnowEverywhereEffective() && !WinterSeasonState.thawActive)) {
+        if (WinterSeasonState.isSnowEverywhereEffectiveForBiome((Biome) (Object) this)) {
             cir.setReturnValue(true);
         }
     }
@@ -54,7 +54,7 @@ public class BiomeSnowMixin {
         cancellable = true
     )
     private void elayaplus$neverWarmEnoughToRain(BlockPos pos, int seaLevel, CallbackInfoReturnable<Boolean> cir) {
-        if ((WinterSeasonState.isSnowEverywhereEffective() && !WinterSeasonState.thawActive)) {
+        if (WinterSeasonState.isSnowEverywhereEffectiveForBiome((Biome) (Object) this)) {
             cir.setReturnValue(false);
         }
     }
@@ -65,7 +65,7 @@ public class BiomeSnowMixin {
         cancellable = true
     )
     private void elayaplus$winterGrassColor(double x, double z, CallbackInfoReturnable<Integer> cir) {
-        if ((WinterSeasonState.isSnowEverywhereEffective() && !WinterSeasonState.thawActive)) {
+        if (WinterSeasonState.isSnowEverywhereEffectiveForBiome((Biome) (Object) this)) {
             cir.setReturnValue(11716815);
         }
     }
@@ -76,7 +76,7 @@ public class BiomeSnowMixin {
         cancellable = true
     )
     private void elayaplus$winterFoliageColor(CallbackInfoReturnable<Integer> cir) {
-        if ((WinterSeasonState.isSnowEverywhereEffective() && !WinterSeasonState.thawActive)) {
+        if (WinterSeasonState.isSnowEverywhereEffectiveForBiome((Biome) (Object) this)) {
             cir.setReturnValue(10204352);
         }
     }
@@ -87,7 +87,7 @@ public class BiomeSnowMixin {
         cancellable = true
     )
     private void elayaplus$winterDryFoliageColor(CallbackInfoReturnable<Integer> cir) {
-        if ((WinterSeasonState.isSnowEverywhereEffective() && !WinterSeasonState.thawActive)) {
+        if (WinterSeasonState.isSnowEverywhereEffectiveForBiome((Biome) (Object) this)) {
             cir.setReturnValue(10926788);
         }
     }

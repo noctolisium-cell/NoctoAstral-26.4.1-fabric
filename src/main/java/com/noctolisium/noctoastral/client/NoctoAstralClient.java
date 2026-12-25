@@ -2,6 +2,7 @@ package com.noctolisium.noctoastral.client;
 
 import com.noctolisium.noctoastral.client.renderer.ScorpionRenderer;
 import com.noctolisium.noctoastral.core.NoctoAstralMod;
+import com.noctolisium.noctoastral.core.WatcherSkyboxManager;
 import com.noctolisium.noctoastral.cosmetic.client.CosmeticModuleClient;
 import com.noctolisium.noctoastral.elaya.client.ElayaModuleClient;
 import com.noctolisium.noctoastral.winter.client.WinterModuleClient;
@@ -10,15 +11,21 @@ import com.noctolisium.noctoastral.item.EternitysBaneItem;
 import com.noctolisium.noctoastral.item.ModItems;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.CreeperRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.state.CreeperRenderState;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public final class NoctoAstralClient implements ClientModInitializer {
+    private static SimpleSoundInstance activeWatcherMusic;
     private static final Identifier NETHER_CREEPER_TEX = Identifier.fromNamespaceAndPath(NoctoAstralMod.I, "textures/entity/t0.png");
     private static final Identifier END_CREEPER_TEX = Identifier.fromNamespaceAndPath(NoctoAstralMod.I, "textures/entity/t1.png");
     private static final Identifier ICE_CREEPER_TEX = Identifier.fromNamespaceAndPath(NoctoAstralMod.I, "textures/entity/t2.png");
@@ -73,6 +80,35 @@ public final class NoctoAstralClient implements ClientModInitializer {
         // Локальная динамическая снежная буря Фонаря первородного льда
         StormWeatherClient.register();
 
+        // Независимая синхронизация тестового скайбокса «Око Перехвата» + стерео-саундтрек
+        ClientPlayNetworking.registerGlobalReceiver(WatcherSkyboxManager.WatcherSkySyncPayload.TYPE, (payload, ctx) ->
+                ctx.client().execute(() -> {
+                    boolean nowActive = payload.active();
+                    WatcherSkyboxManager.active = nowActive;
+                    Minecraft mc = ctx.client();
+                    if (mc != null && mc.getSoundManager() != null) {
+                        if (activeWatcherMusic != null) {
+                            mc.getSoundManager().stop(activeWatcherMusic);
+                            activeWatcherMusic = null;
+                        }
+                        if (nowActive) {
+                            activeWatcherMusic = SimpleSoundInstance.forUI(
+                                    Holder.direct(WatcherSkyboxManager.WATCHER_SKY_THEME),
+                                    1.0F,
+                                    1.0F
+                            );
+                            mc.getSoundManager().play(activeWatcherMusic);
+                        }
+                    }
+                }));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            WatcherSkyboxManager.active = false;
+            if (activeWatcherMusic != null && client != null && client.getSoundManager() != null) {
+                client.getSoundManager().stop(activeWatcherMusic);
+                activeWatcherMusic = null;
+            }
+        });
+
         // Отдельная ветка ElayaPlus (клиент)
         ElayaModuleClient.init();
         // Отдельная ветка ElayaPlus: Winter (клиент)
@@ -95,6 +131,14 @@ public final class NoctoAstralClient implements ClientModInitializer {
                 lines.add(Component.translatable("tooltip.noctostarsiege.heart_of_the_storm.hint").withStyle(ChatFormatting.DARK_AQUA));
             } else if (stack.is(com.noctolisium.noctoastral.blocks.ModBlocks.HAND_CRUSHER.asItem())) {
                 lines.add(Component.translatable("tooltip.noctostarsiege.hand_crusher").withStyle(ChatFormatting.GRAY));
+            } else if (stack.is(ModItems.WINTER_CRATE_KEY)) {
+                lines.add(Component.translatable("tooltip.noctostarsiege.winter_crate_key.desc").withStyle(ChatFormatting.AQUA));
+                lines.add(Component.translatable("tooltip.noctostarsiege.crate_key.use_one").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("tooltip.noctostarsiege.crate_key.use_all").withStyle(ChatFormatting.DARK_GRAY));
+            } else if (stack.is(ModItems.BASE_CRATE_KEY)) {
+                lines.add(Component.translatable("tooltip.noctostarsiege.base_crate_key.desc").withStyle(ChatFormatting.LIGHT_PURPLE));
+                lines.add(Component.translatable("tooltip.noctostarsiege.crate_key.use_one").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("tooltip.noctostarsiege.crate_key.use_all").withStyle(ChatFormatting.DARK_GRAY));
             }
         });
     }

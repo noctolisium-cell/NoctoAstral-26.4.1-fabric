@@ -39,6 +39,7 @@ public final class WinterModule {
         WinterEntities.init();
         WinterItems.register();
         WinterNetworking.registerCommon();
+        com.noctolisium.noctoastral.winter.entity.FloatingYearShardManager.register();
         ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> {
             try {
                 WinterSeasonState.loadFromServer(server);

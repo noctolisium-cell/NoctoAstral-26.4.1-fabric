@@ -55,7 +55,7 @@ public final class DonationCommands {
                     PendingRewardsManager.reload();
                     PromoCodeManager.reload();
                     VeteranWhitelistManager.reload();
-                    ctx.getSource().sendSuccess(() -> Component.literal("§aКонфиги NoctoStarSiege (промокоды, оффлайн-очередь, вайтлист Истока) перезагружены."), true);
+                    ctx.getSource().sendSuccess(() -> Component.literal("§aКонфиги NoctoAstral (промокоды, оффлайн-очередь, вайтлист Истока) перезагружены."), true);
                     return 1;
                 });
     }

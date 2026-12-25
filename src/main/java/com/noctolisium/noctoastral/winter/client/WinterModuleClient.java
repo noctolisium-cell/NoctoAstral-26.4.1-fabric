@@ -72,6 +72,7 @@ public final class WinterModuleClient {
         particles.register(WinterParticles.CELESTIAL_RING, Provider::new);
         particles.register(WinterParticles.WINTER_SNOWFLAKE, Provider::new);
         particles.register(WinterParticles.WINTER_SPARK, Provider::new);
+        particles.register(WinterParticles.STARDUST_MOTE, StardustMoteParticle.Provider::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, WinterEntities.SKY_LANTERN, SkyLanternRenderer::new);
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, WinterEntities.FALLING_STAR, FallingStarRenderer::new);
         registerBer("festive_snowman", FestiveSnowmanRenderer::new);

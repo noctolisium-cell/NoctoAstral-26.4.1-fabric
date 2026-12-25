@@ -38,10 +38,12 @@ public final class ElayaModule {
 
         ServerTickEvents.END_SERVER_TICK.register(ElayaTickManager::tickServer);
 
-        // Сброс временных стаков Жара при смерти (смена измерения отслеживается в ElayaPlayerComponent)
-        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
-                ModComponents.ELAYA_PLAYER_STATE.get(newPlayer).resetFlameTransientState()
-        );
+        // Сброс временных стаков Жара и Грозы при смерти (смена измерения отслеживается в ElayaPlayerComponent)
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+            var comp = ModComponents.ELAYA_PLAYER_STATE.get(newPlayer);
+            comp.resetFlameTransientState();
+            comp.resetStormTransientState();
+        });
 
         LOGGER.info("ElayaPlus module initialized (pure Java, 0 datapacks).");
     }

@@ -55,7 +55,7 @@ public abstract class PlayerDisplayNameMixin {
                 if (gs != null && gs.animated()) animated = true;
             }
 
-            long animBucket = animated ? (System.currentTimeMillis() / 100L) : 0L;
+            long animBucket = animated ? (System.currentTimeMillis() / 50L) : 0L;
             String plain = self.getScoreboardName();
             long stateHash = plain.hashCode();
             stateHash = 31L * stateHash + (titleEq != null ? titleEq.id().hashCode() : 0);
@@ -71,7 +71,7 @@ public abstract class PlayerDisplayNameMixin {
                 return;
             }
 
-            float phase = animated ? ((animBucket % 40L) / 40.0f) : 0f;
+            float phase = animated ? ((animBucket % 80L) / 80.0f) : 0f;
             Component built = GradientTextHelper.formatPlayerDisplayName(plain, comp, phase);
             noctostarsiege$cachedDisplayName = built;
             noctostarsiege$cachedStateHash = stateHash;

@@ -3,9 +3,12 @@ package com.noctolisium.noctoastral.winter.state;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
@@ -22,6 +25,7 @@ import com.noctolisium.noctoastral.winter.registry.WinterSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Plane;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -51,6 +55,9 @@ public final class WinterSeasonState {
     public static volatile boolean starfallActive = false;
     public static volatile int starfallTicksRemaining = 0;
     private static final ThreadLocal<Boolean> BYPASS_SNOW_OVERRIDE = ThreadLocal.withInitial(() -> Boolean.FALSE);
+    private static volatile Set<Biome> overworldBiomes = null;
+    private static volatile Thread clientThread = null;
+    private static volatile boolean clientInOverworld = false;
     private static final Map<UUID, WinterSeasonState.PlayerCosmetics> COSMETICS = new ConcurrentHashMap<>();
     private static final List<WinterSeasonState.WishEntry> WISH_BOOK = new ArrayList<>();
     private static WinterSeasonState.WinterWorldData activeWorldData = null;
@@ -70,10 +77,36 @@ public final class WinterSeasonState {
         return snowEverywhere && !Boolean.TRUE.equals(BYPASS_SNOW_OVERRIDE.get());
     }
 
+    public static void updateClientDimension(boolean inOverworld) {
+        clientThread = Thread.currentThread();
+        clientInOverworld = inOverworld;
+    }
+
+    public static boolean isSnowEverywhereEffectiveForBiome(Biome biome) {
+        if (!isSnowEverywhereEffective() || thawActive || biome == null) {
+            return false;
+        }
+        if (Thread.currentThread() == clientThread) {
+            return clientInOverworld;
+        }
+        Set<Biome> owBiomes = overworldBiomes;
+        if (owBiomes != null) {
+            return owBiomes.contains(biome);
+        }
+        return clientInOverworld;
+    }
+
     public static void loadFromServer(MinecraftServer server) {
         if (server != null) {
             ServerLevel overworld = server.overworld();
             if (overworld != null) {
+                Set<Biome> biomes = Collections.newSetFromMap(new IdentityHashMap<>());
+                for (Holder<Biome> holder : overworld.getChunkSource().getGenerator().getBiomeSource().possibleBiomes()) {
+                    if (holder.isBound()) {
+                        biomes.add(holder.value());
+                    }
+                }
+                overworldBiomes = Collections.unmodifiableSet(biomes);
                 WinterSeasonState.WinterWorldData data = overworld.getDataStorage().computeIfAbsent(DATA_TYPE);
                 activeWorldData = data;
                 snowEverywhere = data.snowEverywhere;
@@ -120,6 +153,7 @@ public final class WinterSeasonState {
     public static void onServerStopping(MinecraftServer server) {
         markDirty();
         activeWorldData = null;
+        overworldBiomes = null;
         starfallActive = false;
         starfallTicksRemaining = 0;
         serverTickCounter = 0;
@@ -182,13 +216,22 @@ public final class WinterSeasonState {
 
     public static void startStarfall(MinecraftServer server, int durationTicks) {
         starfallActive = true;
+        auroraEnabled = true;
         starfallTicksRemaining = durationTicks;
         starfallSpawnCounter = 0;
+        markDirty();
         ServerLevel overworld = server.overworld();
         if (overworld != null) {
             overworld.getWeatherData().setRaining(false);
             overworld.getWeatherData().setThundering(false);
-            overworld.getWeatherData().setClearWeatherTime(2400);
+            overworld.getWeatherData().setClearWeatherTime(Math.max(2400, durationTicks + 400));
+        }
+        try {
+            server.getCommands().performPrefixedCommand(
+                server.createCommandSourceStack().withSuppressedOutput(),
+                "time set 18000"
+            );
+        } catch (Exception ignored) {
         }
 
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -210,6 +253,8 @@ public final class WinterSeasonState {
             WinterNetworking.syncToPlayer(p);
         }
     }
+
+
 
     public static boolean isNaturallySnowyBiome(ServerLevel level, BlockPos pos) {
         var biomeHolder = level.getBiome(pos);
@@ -269,7 +314,17 @@ public final class WinterSeasonState {
             if (starfallActive) {
                 starfallTicksRemaining--;
                 starfallSpawnCounter++;
-                if (starfallSpawnCounter % 90 == 0) {
+                // Удерживаем глубокую полночь на протяжении всего звездопада
+                if (starfallSpawnCounter % 100 == 0) {
+                    try {
+                        server.getCommands().performPrefixedCommand(
+                            server.createCommandSourceStack().withSuppressedOutput(),
+                            "time set 18000"
+                        );
+                    } catch (Exception ignored) {
+                    }
+                }
+                if (starfallSpawnCounter == 15 || starfallSpawnCounter % 55 == 0) {
                     spawnOverworldFallingStar(overworld);
                 }
 

@@ -89,6 +89,11 @@ dependencies {
     implementation files("libs/geckolib-fabric-26.4.1-5.6.jar")
     implementation "net.tslat:smartbrainlib-fabric-${project.minecraft_version}:${project.sbl_version}"
     implementation include("eu.pb4:placeholder-api:${project.placeholder_api_version}")
+
+    def atumUnlockerJar = file("atum_unlocker/atum-unlocker-1.0.0.jar")
+    if (atumUnlockerJar.exists()) {
+        runtimeOnly files(atumUnlockerJar)
+    }
 }
 
 processResources {
@@ -97,10 +102,36 @@ processResources {
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
 
+    def atumUnpackedDir = file("atum_resources/unpacked")
     def atumResDir = file("atum_resources")
-    if (atumResDir.exists()) {
+    if (atumUnpackedDir.exists()) {
+        from(atumUnpackedDir) {
+            filesMatching(["data/noctostarsiege/loot_table/**", "data/noctostarsiege/recipe/**"]) { details ->
+                if (!details.path.startsWith("resourcepacks/atum_desert_experimental/")) {
+                    details.path = "resourcepacks/atum_desert_experimental/" + details.path
+                }
+            }
+        }
+    } else if (atumResDir.exists()) {
         fileTree(atumResDir).matching { include "*.zip" }.files.sort().each { zipFile ->
-            from(zipTree(zipFile))
+            from(zipTree(zipFile)) {
+                filesMatching(["data/noctostarsiege/loot_table/**", "data/noctostarsiege/recipe/**"]) { details ->
+                    if (!details.path.startsWith("resourcepacks/atum_desert_experimental/")) {
+                        details.path = "resourcepacks/atum_desert_experimental/" + details.path
+                    }
+                }
+            }
+        }
+    }
+
+    filesMatching([
+        "data/noctostarsiege/loot_table/blocks/atum_*",
+        "data/noctostarsiege/loot_table/entities/atum_*",
+        "data/noctostarsiege/loot_table/chests/atum_*",
+        "data/noctostarsiege/recipe/atum_*"
+    ]) { details ->
+        if (!details.path.startsWith("resourcepacks/atum_desert_experimental/")) {
+            details.path = "resourcepacks/atum_desert_experimental/" + details.path
         }
     }
 

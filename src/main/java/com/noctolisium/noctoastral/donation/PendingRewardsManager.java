@@ -82,7 +82,7 @@ public final class PendingRewardsManager {
                         SafeJsonStorage.getString(o, "reward_type", "KEY"),
                         SafeJsonStorage.getString(o, "arg1", "winter"),
                         Math.max(1, SafeJsonStorage.getInt(o, "amount", 1)),
-                        SafeJsonStorage.getString(o, "reason", "Награда NoctoStarSiege"),
+                        SafeJsonStorage.getString(o, "reason", "Награда NoctoAstral"),
                         SafeJsonStorage.getString(o, "created_at", Instant.now().toString())
                 ));
             }

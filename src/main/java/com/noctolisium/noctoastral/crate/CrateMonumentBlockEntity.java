@@ -7,6 +7,7 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.util.GeckoLibUtil;
 import com.noctolisium.noctoastral.blocks.ModBlockEntities;
+import com.noctolisium.noctoastral.blocks.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,7 +18,6 @@ import net.minecraft.world.level.storage.ValueOutput;
  * BlockEntity главного блока сундука-монумента 2x2x2 (Модуль 06).
  */
 public class CrateMonumentBlockEntity extends BlockEntity implements GeoBlockEntity {
-    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private String crateType = "winter_2026";
     private long lastEffectStartMs = 0L;
@@ -30,9 +30,19 @@ public class CrateMonumentBlockEntity extends BlockEntity implements GeoBlockEnt
         }
     }
 
+    private String animPrefix() {
+        boolean base = getBlockState().is(ModBlocks.BASE_CRATE_MONUMENT)
+                || "base".equalsIgnoreCase(this.crateType);
+        return base ? "animation.base_crate_monument." : "animation.winter_crate_monument.";
+    }
+
     @Override
     public void registerControllers(ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE_ANIM)));
+        String prefix = animPrefix();
+        RawAnimation idleAnim = RawAnimation.begin().thenLoop(prefix + "idle");
+        RawAnimation openAnim = RawAnimation.begin().thenPlay(prefix + "open");
+        controllers.add(new AnimationController<CrateMonumentBlockEntity>("main", state -> state.setAndContinue(idleAnim))
+                .triggerableAnim("open", openAnim));
     }
 
     @Override
@@ -52,6 +62,9 @@ public class CrateMonumentBlockEntity extends BlockEntity implements GeoBlockEnt
     public void triggerClientEffect(int colorRgb) {
         this.lastEffectStartMs = System.currentTimeMillis();
         this.lastEffectColorRgb = colorRgb;
+        if (level != null && level.isClientSide()) {
+            triggerAnim("main", "open");
+        }
     }
 
     public long getLastEffectStartMs() {

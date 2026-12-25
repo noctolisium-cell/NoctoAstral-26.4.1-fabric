@@ -18,6 +18,20 @@ public final class ModItems {
     public static final Item STORM_BLACK_IRON_LANTERN = registerStormBlackIronLantern();
     public static final Item SULFUR_DUST = registerSimpleItem("sulfur_dust");
     public static final Item COAL_DUST = registerSimpleItem("coal_dust");
+    public static final Item WINTER_CRATE_KEY = registerCrateKey("winter_crate_key", "winter", "Новогодний сундук", "§b", Rarity.EPIC);
+    public static final Item BASE_CRATE_KEY = registerCrateKey("base_crate_key", "base", "Сундук Фрагментов", "§d", Rarity.RARE);
+
+    private static Item registerCrateKey(String name, String keyType, String crateLabel, String colorCode, Rarity rarity) {
+        Identifier newId = Identifier.fromNamespaceAndPath(NoctoAstralMod.I, name);
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, newId);
+        Item.Properties props = new Item.Properties()
+                .setId(key)
+                .stacksTo(64)
+                .fireResistant()
+                .rarity(rarity)
+                .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        return Registry.register(BuiltInRegistries.ITEM, key, new CrateKeyItem(props, keyType, crateLabel, colorCode));
+    }
 
     private static Item registerSimpleItem(String name) {
         Identifier newId = Identifier.fromNamespaceAndPath(NoctoAstralMod.I, name);

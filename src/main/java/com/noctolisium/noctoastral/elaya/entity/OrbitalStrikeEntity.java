@@ -396,25 +396,10 @@ public class OrbitalStrikeEntity extends Entity {
         }
     }
 
-    // ==================== ФАЗА 4 (370t): ШРАМ-ГОЛОГРАММА И ТЕГ ELAYA_WATCHED ====================
+    // ==================== ФАЗА 4 (370t): ТЕГ ELAYA_WATCHED ====================
 
     private void onPhase4Scar(ServerLevel level) {
-        Display.TextDisplay scar = new Display.TextDisplay(EntityTypes.TEXT_DISPLAY, level);
-        scar.setPos(this.getX(), this.getY() + 3.0, this.getZ());
-        scar.addTag(SCAR_TAG);
-        scar.setBillboardConstraints(Display.BillboardConstraints.CENTER);
-        scar.setBackgroundColor(0x60000000);
-        scar.setLineWidth(260);
-        scar.setBrightnessOverride(Brightness.FULL_BRIGHT);
-
-        MutableComponent text = Component.empty()
-                .append(Component.literal("72:00:00 — ИСТЕКЛО\n").withStyle(s -> s.withColor(0xE05252).withBold(true)))
-                .append(Component.literal("ИЗЪЯТИЕ ВЫПОЛНЕНО.\n").withStyle(s -> s.withColor(0x39E67A)))
-                .append(Component.literal("СЛЕДУЮЩЕЕ ДОБАВЛЕНИЕ — БЕЗ СРОКА.").withStyle(s -> s.withColor(0xB9FFFA).withItalic(true)));
-        scar.setText(text);
-        level.addFreshEntity(scar);
-        this.scarEntityId = scar.getUUID();
-
+        // Голограмма-шрам («72:00:00 — ИСТЕКЛО / ИЗЪЯТИЕ ВЫПОЛНЕНО») вырезана по запросу.
         // Тег elaya_watched игрокам в радиусе 80 блоков
         double watchedRangeSqr = 80.0 * 80.0;
         for (ServerPlayer player : level.players()) {

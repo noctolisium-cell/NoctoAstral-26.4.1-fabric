@@ -13,6 +13,7 @@ public final class WinterParticles {
     public static final SimpleParticleType CELESTIAL_RING = register("celestial_ring");
     public static final SimpleParticleType WINTER_SNOWFLAKE = register("winter_snowflake");
     public static final SimpleParticleType WINTER_SPARK = register("winter_spark");
+    public static final SimpleParticleType STARDUST_MOTE = register("stardust_mote");
 
     private WinterParticles() {
     }

@@ -33,7 +33,7 @@ public final class ElayaParticles {
             SimpleParticleType type = Registry.register(
                     BuiltInRegistries.PARTICLE_TYPE,
                     ElayaModule.id(name),
-                    FabricParticleTypes.simple()
+                    FabricParticleTypes.simple(true)
             );
             ALL.put(name, type);
         }

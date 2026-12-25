@@ -53,6 +53,8 @@ public final class NoctoAstralMod implements ModInitializer {
         AtumModule.init();
         // Ядро 3D-косметики, сундуков, доната и декора NoctoStarSiege (Модули 01–09)
         CosmeticModule.init();
+        // Независимый тестовый скайбокс «Око Перехвата» (отдельно от зимнего ивента)
+        WatcherSkyboxManager.init();
         // Единая команда /noctocomand (замена всех /function)
         NoctoCommand.register();
 

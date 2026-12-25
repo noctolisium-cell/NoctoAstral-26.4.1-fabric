@@ -5,6 +5,7 @@ import com.noctolisium.noctoastral.item.EternitysBaneItem;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,9 +15,21 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public class LivingEntityCleaveMixin {
+    @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
+    private void onStormSparkLightningImmunity(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self instanceof ServerPlayer victim && source.is(DamageTypes.LIGHTNING_BOLT)) {
+            if (ElayaArtifactItem.isHoldingStormSpark(victim)) {
+                ElayaArtifactItem.onStormLightningStruck(level, victim);
+                cir.setReturnValue(false);
+            }
+        }
+    }
+
     @Inject(method = "actuallyHurt", at = @At("TAIL"))
     private void onEternitysBaneHit(ServerLevel level, DamageSource source, float amount, CallbackInfo ci) {
         if (amount <= 0.0f) {

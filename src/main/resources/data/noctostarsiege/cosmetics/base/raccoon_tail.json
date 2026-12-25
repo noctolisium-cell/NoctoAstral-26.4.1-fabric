@@ -11,15 +11,15 @@
   "obtain_hint_key": "cosmetic.noctostarsiege.hint.crate_base",
   "hide_when_helmet_equipped": false,
   "model": {
-    "geo": "noctostarsiege:geo/cosmetics/base/raccoon_tail.geo.json",
-    "animation": "noctostarsiege:animations/cosmetics/base/raccoon_tail.animation.json",
+    "geo": "noctostarsiege:geckolib/models/cosmetics/raccoon_tail.geo.json",
+    "animation": "noctostarsiege:geckolib/animations/cosmetics/raccoon_tail.animation.json",
     "emissive": false,
     "translucent": false,
     "anchor_bone": "pelvis",
     "offset": [
       0.0,
       0.0,
-      0.12
+      0.0
     ],
     "rotation": [
       0.0,
@@ -39,21 +39,21 @@
     {
       "id": "classic_gray",
       "name_key": "cosmetic.noctostarsiege.variant.classic_gray",
-      "texture": "noctostarsiege:textures/cosmetics/base/raccoon_tail_classic.png",
+      "texture": "noctostarsiege:textures/cosmetics/raccoon_tail_classic_gray.png",
       "preview_hex": "#7D848B",
       "unlocked_by_default": true
     },
     {
       "id": "snow_raccoon",
       "name_key": "cosmetic.noctostarsiege.variant.snow_raccoon",
-      "texture": "noctostarsiege:textures/cosmetics/base/raccoon_tail_snow.png",
+      "texture": "noctostarsiege:textures/cosmetics/raccoon_tail_snow_raccoon.png",
       "preview_hex": "#E6EEF5",
       "unlocked_by_default": false
     },
     {
       "id": "ginger_raccoon",
       "name_key": "cosmetic.noctostarsiege.variant.ginger_raccoon",
-      "texture": "noctostarsiege:textures/cosmetics/base/raccoon_tail_ginger.png",
+      "texture": "noctostarsiege:textures/cosmetics/raccoon_tail_ginger_raccoon.png",
       "preview_hex": "#C96E3B",
       "unlocked_by_default": false
     }

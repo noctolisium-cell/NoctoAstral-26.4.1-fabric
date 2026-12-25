@@ -136,11 +136,7 @@ public class PlayerCosmeticComponent implements AutoSyncedComponent {
     }
 
     public boolean shouldHideVanillaHelmet() {
-        if (!hideArmorHelmetVisual) return false;
-        EquippedCosmetic head = equipped.get(CosmeticSlot.HEAD);
-        if (head == null) return false;
-        CosmeticDefinition def = CosmeticRegistry.get(head.id());
-        return def == null || !def.hideWhenHelmetEquipped();
+        return this.hideArmorHelmetVisual;
     }
 
     // ---- Серверные мутации ----

@@ -53,23 +53,14 @@ public final class CosmeticCommand {
                                         }))))
                 .then(Commands.literal("unlockall")
                         .requires(ModPermissions.require(ModPermissions.WARDROBE_ADMIN))
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .executes(ctx -> {
-                                    ServerPlayer target = EntityArgument.getPlayer(ctx, "player");
-                                    PlayerCosmeticComponent comp = ModComponents.PLAYER_COSMETICS.get(target);
-                                    int count = 0;
-                                    for (CosmeticDefinition def : CosmeticRegistry.getAll()) {
-                                        comp.unlockCosmetic(def.id(), def.seasonLock());
-                                        for (CosmeticDefinition.CosmeticVariant v : def.variants()) {
-                                            comp.unlockVariant(def.id(), v.id());
-                                        }
-                                        count++;
-                                    }
-                                    int finalCount = count;
-                                    ctx.getSource().sendSuccess(() -> Component.literal(
-                                            "Открыто " + finalCount + " предметов косметики для " + target.getScoreboardName()), true);
-                                    return 1;
-                                })))
+                        .executes(ctx -> unlockAllForPlayers(ctx.getSource(), java.util.List.of(ctx.getSource().getPlayerOrException())))
+                        .then(Commands.argument("players", EntityArgument.players())
+                                .executes(ctx -> unlockAllForPlayers(ctx.getSource(), EntityArgument.getPlayers(ctx, "players")))))
+                .then(Commands.literal("giveall")
+                        .requires(ModPermissions.require(ModPermissions.WARDROBE_ADMIN))
+                        .executes(ctx -> unlockAllForPlayers(ctx.getSource(), java.util.List.of(ctx.getSource().getPlayerOrException())))
+                        .then(Commands.argument("players", EntityArgument.players())
+                                .executes(ctx -> unlockAllForPlayers(ctx.getSource(), EntityArgument.getPlayers(ctx, "players")))))
                 .then(Commands.literal("clear")
                         .requires(ModPermissions.require(ModPermissions.WARDROBE_ADMIN))
                         .then(Commands.argument("player", EntityArgument.player())
@@ -80,5 +71,34 @@ public final class CosmeticCommand {
                                             "Косметика сброшена для " + target.getScoreboardName()), true);
                                     return 1;
                                 })));
+    }
+
+    private static int unlockAllForPlayers(CommandSourceStack source, java.util.Collection<ServerPlayer> targets) {
+        int itemCount = 0;
+        for (ServerPlayer target : targets) {
+            PlayerCosmeticComponent comp = ModComponents.PLAYER_COSMETICS.get(target);
+            int unlockedNow = 0;
+            for (CosmeticDefinition def : CosmeticRegistry.getAll()) {
+                comp.unlockCosmetic(def.id(), def.seasonLock());
+                for (CosmeticDefinition.CosmeticVariant v : def.variants()) {
+                    comp.unlockVariant(def.id(), v.id());
+                }
+                unlockedNow++;
+            }
+            itemCount = unlockedNow;
+            CosmeticNetworking.syncRegistryToPlayer(target);
+            ModComponents.PLAYER_COSMETICS.sync(target);
+        }
+        int finalItemCount = itemCount;
+        int playerCount = targets.size();
+        if (playerCount == 1) {
+            ServerPlayer only = targets.iterator().next();
+            source.sendSuccess(() -> Component.literal(
+                    "Открыта вся косметика (" + finalItemCount + " шт. со всеми расцветками) для " + only.getScoreboardName()), true);
+        } else {
+            source.sendSuccess(() -> Component.literal(
+                    "Открыта вся косметика (" + finalItemCount + " шт. со всеми расцветками) для " + playerCount + " игроков"), true);
+        }
+        return playerCount;
     }
 }

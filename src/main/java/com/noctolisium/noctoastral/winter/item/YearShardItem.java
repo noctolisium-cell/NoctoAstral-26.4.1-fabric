@@ -13,6 +13,8 @@ import java.util.function.Supplier;
 import com.noctolisium.noctoastral.winter.registry.WinterParticles;
 import com.noctolisium.noctoastral.winter.registry.WinterSounds;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -75,7 +77,16 @@ public class YearShardItem extends Item implements GeoItem {
                     case ECHO:
                         serverPlayer.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0, true, false, true));
                         serverLevel.sendParticles(
-                            WinterParticles.CELESTIAL_RING, serverPlayer.getX(), serverPlayer.getY() + 1.0, serverPlayer.getZ(), 16, 0.9, 0.5, 0.9, 0.05
+                            ParticleTypes.SCULK_SOUL, serverPlayer.getX(), serverPlayer.getY() + 1.0, serverPlayer.getZ(), 18, 0.7, 0.5, 0.7, 0.05
+                        );
+                        serverLevel.sendParticles(
+                            ParticleTypes.SCULK_CHARGE_POP, serverPlayer.getX(), serverPlayer.getY() + 1.0, serverPlayer.getZ(), 16, 0.8, 0.5, 0.8, 0.06
+                        );
+                        serverLevel.sendParticles(
+                            new DustParticleOptions(0x29F0E3, 1.4F), serverPlayer.getX(), serverPlayer.getY() + 1.0, serverPlayer.getZ(), 14, 0.65, 0.45, 0.65, 0.04
+                        );
+                        serverLevel.sendParticles(
+                            ParticleTypes.SONIC_BOOM, serverPlayer.getX(), serverPlayer.getY() + 1.1, serverPlayer.getZ(), 1, 0.0, 0.0, 0.0, 0.0
                         );
                         serverLevel.playSound(null, serverPlayer.blockPosition(), WinterSounds.STARFALL_IMPACT_ECHO, SoundSource.PLAYERS, 0.8F, 1.0F);
                         break;
@@ -109,7 +120,8 @@ public class YearShardItem extends Item implements GeoItem {
     }
 
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(Component.translatable("tooltip.elayaplus_winter.year_shard_" + this.element.getId()).withStyle(ChatFormatting.GOLD));
+        ChatFormatting style = this.element == YearShardItem.Element.ECHO ? ChatFormatting.DARK_AQUA : ChatFormatting.GOLD;
+        tooltip.accept(Component.translatable("tooltip.elayaplus_winter.year_shard_" + this.element.getId()).withStyle(style));
     }
 
     public void registerControllers(ControllerRegistrar controllers) {

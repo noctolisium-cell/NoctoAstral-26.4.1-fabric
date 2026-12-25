@@ -1,6 +1,19 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "elayaplus_winter:item/festive_snowman"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "elayaplus_winter:item/inventory/festive_snowman"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "elayaplus_winter:item/festive_snowman"
+    }
   }
 }

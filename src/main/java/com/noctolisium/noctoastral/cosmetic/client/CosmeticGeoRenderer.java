@@ -4,6 +4,7 @@ import com.geckolib.constant.dataticket.DataTicket;
 import com.geckolib.model.GeoModel;
 import com.geckolib.renderer.GeoObjectRenderer;
 import com.geckolib.renderer.base.GeoRenderState;
+import com.geckolib.renderer.base.RenderPassInfo;
 import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.noctolisium.noctoastral.core.NoctoAstralMod;
@@ -24,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Не создаёт новых рендереров на каждый кадр; безопасно пропускает отсутствующие ассеты.
  */
 public final class CosmeticGeoRenderer extends GeoObjectRenderer<CosmeticAnimatable, CosmeticGeoRenderer.RenderContext, GeoRenderState> {
-    private static final Logger LOGGER = LoggerFactory.getLogger("NoctoStarSiege-CosmeticRender");
+    private static final Logger LOGGER = LoggerFactory.getLogger("NoctoAstral-CosmeticRender");
 
     private static final Identifier FALLBACK_GEO = Identifier.fromNamespaceAndPath(NoctoAstralMod.I, "geckolib/models/cosmetics/placeholder.geo.json");
     private static final Identifier FALLBACK_TEX = Identifier.fromNamespaceAndPath(NoctoAstralMod.I, "textures/misc/white.png");
@@ -78,6 +79,11 @@ public final class CosmeticGeoRenderer extends GeoObjectRenderer<CosmeticAnimata
             if (mc == null || mc.getResourceManager() == null) return false;
             return mc.getResourceManager().getResource(id).isPresent();
         });
+    }
+
+    @Override
+    public void adjustRenderPose(RenderPassInfo<GeoRenderState> renderPassInfo) {
+        // Отменяем стандартное смещение GeoObjectRenderer (0.5, 0.51, 0.5), чтобы косметика сидела точно по кости игрока
     }
 
     public void renderCosmetic(

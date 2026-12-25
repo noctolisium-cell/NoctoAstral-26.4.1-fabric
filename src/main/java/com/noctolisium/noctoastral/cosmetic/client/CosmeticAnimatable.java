@@ -75,7 +75,7 @@ public final class CosmeticAnimatable implements GeoAnimatable {
                 animName = states.get("idle");
             }
             if (animName == null || animName.isBlank()) {
-                return PlayState.STOP;
+                animName = "animation." + def.id().getPath() + ".idle";
             }
             RawAnimation raw = animationCache.computeIfAbsent(animName, name -> RawAnimation.begin().thenLoop(name));
             return state.setAndContinue(raw);

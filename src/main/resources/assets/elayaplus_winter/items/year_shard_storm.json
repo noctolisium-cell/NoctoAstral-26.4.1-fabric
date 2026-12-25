@@ -1,9 +1,22 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "elayaplus_winter:item/year_shard_storm",
-    "model": {
-      "type": "geckolib:geckolib"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "elayaplus_winter:item/inventory/year_shard_storm"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "elayaplus_winter:item/year_shard_storm",
+      "model": {
+        "type": "geckolib:geckolib"
+      }
     }
   }
 }

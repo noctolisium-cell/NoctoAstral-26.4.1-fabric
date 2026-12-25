@@ -29,10 +29,11 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public class HologramProjectorBlockEntity extends BlockEntity implements GeoBlockEntity {
-    private static final int MAX_TEXT_LENGTH = 64;
+    private static final int MAX_TEXT_LENGTH = 160;
+    private static final int MAX_LINES = 5;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.hologram_projector.idle");
     private static final RawAnimation PULSE = RawAnimation.begin().thenPlay("animation.hologram_projector.pulse");
-    public static final int[] HOLO_HEX = new int[]{7136511, 16765530, 13143295, 16743514};
+    public static final int[] HOLO_HEX = new int[]{0x6CE4FF, 0xFFD25A, 0xC88CFF, 0x58F2B8};
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private String hologramText = "";
     private int colorIndex = 0;
@@ -41,12 +42,38 @@ public class HologramProjectorBlockEntity extends BlockEntity implements GeoBloc
         super(WinterBlockEntities.HOLOGRAM_PROJECTOR, pos, state);
     }
 
+    public static String sanitizeHologramText(String input) {
+        if (input == null) {
+            return "";
+        }
+        String normalized = input.replace("\r\n", "\n").replace('\r', '\n').replace('\t', ' ');
+        String[] rawLines = normalized.split("\n", -1);
+        StringBuilder sb = new StringBuilder();
+        int count = Math.min(rawLines.length, MAX_LINES);
+        boolean hasNonEmpty = false;
+        for (int i = 0; i < count; i++) {
+            String line = rawLines[i].stripTrailing();
+            if (!line.isBlank()) {
+                hasNonEmpty = true;
+            }
+            if (i > 0) {
+                sb.append('\n');
+            }
+            sb.append(line);
+        }
+        if (!hasNonEmpty) {
+            return "";
+        }
+        String result = sb.toString();
+        return result.length() > MAX_TEXT_LENGTH ? result.substring(0, MAX_TEXT_LENGTH) : result;
+    }
+
     public String getHologramText() {
         return this.hologramText;
     }
 
     public void setHologramText(String text) {
-        this.hologramText = WinterEntityHelper.sanitizeText(text, 64, "");
+        this.hologramText = sanitizeHologramText(text);
         this.setChanged();
         this.syncBlock();
     }
@@ -129,7 +156,7 @@ public class HologramProjectorBlockEntity extends BlockEntity implements GeoBloc
 
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        this.hologramText = WinterEntityHelper.sanitizeText(input.getStringOr("HologramText", ""), 64, "");
+        this.hologramText = sanitizeHologramText(input.getStringOr("HologramText", ""));
         this.colorIndex = Math.max(0, Math.min(HOLO_HEX.length - 1, input.getIntOr("ColorIndex", 0)));
     }
 

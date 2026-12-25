@@ -18,6 +18,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class WinterMusicBoxBlockEntity extends BlockEntity implements GeoBlockEntity {
     public static final int TRACK_COUNT = 3;
     private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
+    private static final RawAnimation WIND_AND_PLAY = RawAnimation.begin().thenPlay("play").thenLoop("playing");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int trackIndex = 0;
 
@@ -27,7 +28,8 @@ public class WinterMusicBoxBlockEntity extends BlockEntity implements GeoBlockEn
 
     @Override
     public void registerControllers(ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE_ANIM)));
+        controllers.add(new AnimationController<WinterMusicBoxBlockEntity>("main", state ->
+                state.setAndContinue(getBlockState().getValue(WinterMusicBoxBlock.PLAYING) ? WIND_AND_PLAY : IDLE_ANIM)));
     }
 
     @Override

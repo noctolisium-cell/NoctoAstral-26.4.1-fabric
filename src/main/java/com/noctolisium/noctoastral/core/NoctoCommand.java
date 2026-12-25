@@ -39,6 +39,26 @@ public final class NoctoCommand {
                         .then(ElayaCommands.buildBorderNode())
                         .then(ElayaCommands.buildLoreNode())
                         .then(WinterCommands.buildWinterNode())
+                        .then(Commands.literal("watchersky")
+                                .requires(ModPermissions.require(ModPermissions.ELAYAPLUS_ADMIN))
+                                .executes(ctx -> triggerWatcherSkybox(ctx.getSource()))
+                                .then(Commands.literal("off").executes(ctx -> stopWatcherSkybox(ctx.getSource()))))
+                        .then(Commands.literal("skybox")
+                                .requires(ModPermissions.require(ModPermissions.ELAYAPLUS_ADMIN))
+                                .then(Commands.literal("watcher")
+                                        .executes(ctx -> triggerWatcherSkybox(ctx.getSource()))
+                                        .then(Commands.literal("off").executes(ctx -> stopWatcherSkybox(ctx.getSource()))))
+                                .then(Commands.literal("off")
+                                        .executes(ctx -> stopWatcherSkybox(ctx.getSource())))
+                                .then(Commands.literal("status")
+                                        .executes(ctx -> {
+                                            int sec = Math.max(0, (WatcherSkyboxManager.ticksRemaining + 19) / 20);
+                                            ctx.getSource().sendSuccess(() -> Component.literal(
+                                                    WatcherSkyboxManager.active
+                                                            ? "§2[Skybox] §aТестовый скайбокс «Око Перехвата» активен (осталось " + sec + " сек)."
+                                                            : "§7[Skybox] Тестовый скайбокс выключен."), false);
+                                            return 1;
+                                        })))
                         .then(DonationCommands.buildDonateNode())
                         .then(DonationCommands.buildPromoNode())
                         .then(DonationCommands.buildReloadNode())
@@ -75,14 +95,27 @@ public final class NoctoCommand {
         source.sendSuccess(() -> Component.literal("§f/noctocomand claim | badge toggle | redeem <код> §7— награды и промокоды"), false);
         source.sendSuccess(() -> Component.literal("§f/noctocomand judgment start|preview|cleanup|stop [4..50] §7— орбитальный удар"), false);
         source.sendSuccess(() -> Component.literal("§f/noctocomand winter snow|thaw|cleanup|aurora|starfall|wishes|status §7— зима"), false);
+        source.sendSuccess(() -> Component.literal("§f/noctocomand watchersky [off] §7— тестовый скайбокс с глазами на 30 сек"), false);
         source.sendSuccess(() -> Component.literal("§f/noctocomand mobs status|blacklist|unblacklist §7— усиленные мобы"), false);
         source.sendSuccess(() -> Component.literal("§f/noctocomand give | border | lore | donate | promo | reload §7— администрирование"), false);
         return 1;
     }
 
+    private static int triggerWatcherSkybox(CommandSourceStack source) {
+        WatcherSkyboxManager.start(source.getServer(), WatcherSkyboxManager.DEFAULT_DURATION_TICKS);
+        source.sendSuccess(() -> Component.literal("§2[Skybox] §aТестовый скайбокс «Око Перехвата» запущен на 30 секунд."), true);
+        return 1;
+    }
+
+    private static int stopWatcherSkybox(CommandSourceStack source) {
+        WatcherSkyboxManager.stop(source.getServer());
+        source.sendSuccess(() -> Component.literal("§7[Skybox] Тестовый скайбокс «Око Перехвата» остановлен."), true);
+        return 1;
+    }
+
     private static int sendMobsStatus(CommandSourceStack source) {
         source.sendSuccess(() -> Component.empty()
-                .append(Component.literal("✦ NoctoStarSiege Upgraded Mobs ").withStyle(s -> s.withColor(0x3ED4E0).withBold(true)))
+                .append(Component.literal("✦ NoctoAstral Upgraded Mobs ").withStyle(s -> s.withColor(0x3ED4E0).withBold(true)))
                 .append(Component.literal("активен").withStyle(s -> s.withColor(0x39E67A))), false);
         source.sendSuccess(() -> Component.literal(
                 "Усилены: Зомби, Утопленники, Пауки, Скелеты, Криперы, Ведьмы, Разбойники, Вызыватели, Бруты, Блейзы, Древние Стражи."

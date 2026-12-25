@@ -109,7 +109,7 @@ public final class BuiltinCosmeticCatalog {
         add3D(loaded, rawMap, "crystal_halfmask", "FACE", null, "winter_mertsanie", "winter_2026", "winter_2026", "crate_winter", true, true, "head", false, null,
                 v("sapphire", "#3A7BD5"), v("amethyst", "#9B59B6"), v("frost_ice", "#7FE8FF"));
         add3D(loaded, rawMap, "snow_leopard_tail", "TAIL", null, "winter_mertsanie", "winter_2026", "winter_2026", "crate_winter", false, false, "pelvis", true, null);
-        add3D(loaded, rawMap, "shoulder_mini_snowman", "SHOULDER", null, "winter_mertsanie", "winter_2026", "winter_2026", "crate_winter", true, false, "shoulder_right", true, null,
+        add3D(loaded, rawMap, "shoulder_mini_snowman", "SHOULDER", null, "winter_mertsanie", "winter_2026", "winter_2026", "crate_winter", false, false, "shoulder_right", true, null,
                 v("red_cap", "#D93838"), v("blue_cap", "#3B82D9"));
         add3D(loaded, rawMap, "mini_lantern_belt", "NECK", null, "winter_mertsanie", "winter_2026", "winter_2026", "crate_winter", true, false, "pelvis", true, null,
                 v("warm_amber", "#FFB84D"), v("icy_cyan", "#5CE1E6"));
@@ -118,8 +118,7 @@ public final class BuiltinCosmeticCatalog {
         // МОДУЛЬ 04: Высшие «Буря» (7), «Эфир» (4), «Исток» (4)
         // =========================================================================
         // Буря (7)
-        add3D(loaded, rawMap, "storm_ice_top_hat", "HEAD", null, "winter_burya", "winter_2026", "winter_2026", "crate_winter", true, false, "head", false,
-                p("minecraft:snowflake", 3, 0.42f, false));
+        add3D(loaded, rawMap, "storm_ice_top_hat", "HEAD", null, "winter_burya", "winter_2026", "winter_2026", "crate_winter", true, false, "head", false, null);
         add3D(loaded, rawMap, "wasteland_visor_helm", "HEAD", new String[]{"EARS", "FACE"}, "winter_burya", "winter_2026", "winter_2026", "crate_winter", true, false, "head", false,
                 p("minecraft:cloud", 22, 0.2f, false));
         add3D(loaded, rawMap, "ice_creeper_crown", "HEAD", null, "winter_burya", "winter_2026", "winter_2026", "crate_winter", true, false, "head", false,
@@ -129,18 +128,14 @@ public final class BuiltinCosmeticCatalog {
         add3D(loaded, rawMap, "blizzard_scarf", "NECK", null, "winter_burya", "winter_2026", "winter_2026", "crate_winter", true, false, "body", true,
                 p("minecraft:snowflake", 2, 0.45f, true));
         add3D(loaded, rawMap, "shoulder_ice_creeperling", "SHOULDER", null, "winter_burya", "winter_2026", "winter_2026", "crate_winter", true, false, "shoulder_left", true, null);
-        add3D(loaded, rawMap, "back_storm_lantern", "BACK", null, "winter_burya", "winter_2026", "winter_2026", "crate_winter", true, false, "body", true,
-                p("minecraft:snowflake", 10, 0.35f, false));
 
-        // Эфир (4 — строго без расцветок, winter_2026_exclusive)
+        // Эфир (3 — строго без расцветок, winter_2026_exclusive)
         add3D(loaded, rawMap, "blue_giant_crown", "HEAD", null, "winter_efir", "winter_2026", "winter_2026_exclusive", "crate_winter", true, true, "floating_head", true,
                 p("minecraft:end_rod", 5, 0.52f, false));
         add3D(loaded, rawMap, "four_elements_orbit", "SHOULDER", null, "winter_efir", "winter_2026", "winter_2026_exclusive", "crate_winter", true, false, "floating_body", true,
-                p("minecraft:end_rod", 4, 0.82f, false));
+                p("minecraft:end_rod", 4, 1.32f, false));
         add3D(loaded, rawMap, "floating_sky_lantern", "SHOULDER", null, "winter_efir", "winter_2026", "winter_2026_exclusive", "crate_winter", true, false, "shoulder_right", true,
                 p("minecraft:flame", 5, 0.25f, false));
-        add3D(loaded, rawMap, "winter_guardian_mantle", "BACK", null, "winter_efir", "winter_2026", "winter_2026_exclusive", "crate_winter", true, false, "body", true,
-                p("minecraft:snowflake", 6, 0.55f, false));
 
         // Исток (4 — только manual/whitelist)
         add3D(loaded, rawMap, "pioneer_medallion", "NECK", null, "veteran_istok", "veteran", null, "manual", true, false, "body", false, null,
@@ -171,7 +166,7 @@ public final class BuiltinCosmeticCatalog {
         addVfx(loaded, rawMap, "title_aurora_child", "TITLE", "winter_efir", "winter_2026", "achievement", "#5CFFB8");
         addVfx(loaded, rawMap, "title_year_keeper", "TITLE", "winter_efir", "winter_2026", "achievement", "#FFE680");
 
-        // Градиенты ников (7 — npc_trade)
+        // Градиенты ников (15 — 7 зимних + 8 разноцветных, npc_trade)
         addVfx(loaded, rawMap, "grad_frost", "NICK_GRADIENT", "winter_mertsanie", "winter_2026", "npc_trade", "#5CE1E6");
         addVfx(loaded, rawMap, "grad_pine", "NICK_GRADIENT", "winter_mertsanie", "winter_2026", "npc_trade", "#2ECC71");
         addVfx(loaded, rawMap, "grad_tangerine", "NICK_GRADIENT", "winter_mertsanie", "winter_2026", "npc_trade", "#FFB347");
@@ -179,6 +174,14 @@ public final class BuiltinCosmeticCatalog {
         addVfx(loaded, rawMap, "grad_primal_ice", "NICK_GRADIENT", "winter_burya", "winter_2026", "npc_trade", "#00F5D4");
         addVfx(loaded, rawMap, "grad_aurora", "NICK_GRADIENT", "winter_efir", "winter_2026", "npc_trade", "#38EF7D");
         addVfx(loaded, rawMap, "grad_blue_giant", "NICK_GRADIENT", "winter_efir", "winter_2026", "npc_trade", "#48DBFB");
+        addVfx(loaded, rawMap, "grad_crimson_flame", "NICK_GRADIENT", "winter_efir", "base", "npc_trade", "#FF2E3B");
+        addVfx(loaded, rawMap, "grad_ruby_rose", "NICK_GRADIENT", "winter_burya", "base", "npc_trade", "#E63963");
+        addVfx(loaded, rawMap, "grad_sunset_gold", "NICK_GRADIENT", "winter_mertsanie", "base", "npc_trade", "#FF8F1F");
+        addVfx(loaded, rawMap, "grad_royal_gold", "NICK_GRADIENT", "winter_efir", "base", "npc_trade", "#FFD700");
+        addVfx(loaded, rawMap, "grad_amethyst_dusk", "NICK_GRADIENT", "winter_burya", "base", "npc_trade", "#B5179E");
+        addVfx(loaded, rawMap, "grad_emerald_pulse", "NICK_GRADIENT", "winter_mertsanie", "base", "npc_trade", "#2EE59D");
+        addVfx(loaded, rawMap, "grad_sakura_blossom", "NICK_GRADIENT", "winter_mertsanie", "base", "npc_trade", "#FF9EBB");
+        addVfx(loaded, rawMap, "grad_obsidian_ember", "NICK_GRADIENT", "winter_efir", "base", "npc_trade", "#FF4D4D");
 
         // Следы шагов (5 — crate_style / npc_trade)
         addVfx(loaded, rawMap, "trail_snowprints", "TRAIL", "winter_mertsanie", "winter_2026", "crate_style", "#E0F7FF");

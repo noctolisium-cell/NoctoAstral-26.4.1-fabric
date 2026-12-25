@@ -26,7 +26,7 @@ import java.util.UUID;
 public final class CosmeticParticleEmitter {
     private static final DustParticleOptions FLAME_DUST = new DustParticleOptions(0xFF5522, 0.75f);
     private static final DustParticleOptions TIDE_DUST  = new DustParticleOptions(0x4DD8FF, 0.75f);
-    private static final DustParticleOptions ECHO_DUST  = new DustParticleOptions(0x6E3BFF, 0.75f);
+    private static final DustParticleOptions ECHO_DUST  = new DustParticleOptions(0x16D9CE, 0.75f);
     private static final DustParticleOptions STORM_DUST = new DustParticleOptions(0xFFE047, 0.75f);
     private static final ParticleOptions[] FOUR_ELEMENTS_DUSTS = { FLAME_DUST, TIDE_DUST, ECHO_DUST, STORM_DUST };
     private static final DustParticleOptions BLUE_GIANT_DUST = new DustParticleOptions(0x6BE7FF, 0.65f);
@@ -65,23 +65,11 @@ public final class CosmeticParticleEmitter {
             return;
         }
 
-        // 2. Ледяной цилиндр бури — кольцевая орбита вокруг тульи
-        if ("storm_ice_top_hat".equals(path)) {
-            if (isLocalFirstPerson || tick % 3L != 0L) return;
-            double angle = (tick * 0.22) % (Math.PI * 2.0);
-            double r = 0.42;
-            double px = player.getX() + Math.cos(angle) * r;
-            double pz = player.getZ() + Math.sin(angle) * r;
-            double py = player.getY() + 2.08;
-            mc.level.addParticle(ParticleTypes.SNOWFLAKE, px, py, pz, 0.0, 0.005, 0.0);
-            return;
-        }
-
-        // 3. Ореол Четырёх Стихий — 4 цветных орбитальных шлейфа вокруг плеч
+        // 2. Ореол Четырёх Стихий — 4 цветных орбитальных шлейфа вокруг плеч (сдвинуты на +0.5 блока)
         if ("four_elements_orbit".equals(path)) {
             if (tick % 2L != 0L) return;
             double baseAngle = (tick * 0.11) % (Math.PI * 2.0);
-            double r = 0.85;
+            double r = 1.35;
             for (int i = 0; i < 4; i++) {
                 double a = baseAngle + i * (Math.PI * 0.5);
                 double px = player.getX() + Math.cos(a) * r;

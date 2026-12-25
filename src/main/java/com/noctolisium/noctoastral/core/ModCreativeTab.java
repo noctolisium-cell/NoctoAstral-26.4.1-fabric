@@ -89,9 +89,11 @@ public final class ModCreativeTab {
                             output.accept(new ItemStack(WinterItems.YEAR_SHARD_STORM));
                             output.accept(new ItemStack(WinterItems.YEAR_SHARD_CONSTELLATION));
 
-                            // NoctoStarSiege 2.8.0: Сундуки-монументы, Наряжаемая ёлка и 9 новых блоков (Модули 06, 08, 09)
+                            // NoctoStarSiege 2.8.0: Сундуки-монументы, физические ключи, Наряжаемая ёлка и 9 новых блоков (Модули 06, 08, 09)
                             output.accept(new ItemStack(com.noctolisium.noctoastral.blocks.ModBlocks.WINTER_CRATE_MONUMENT));
+                            output.accept(new ItemStack(ModItems.WINTER_CRATE_KEY));
                             output.accept(new ItemStack(com.noctolisium.noctoastral.blocks.ModBlocks.BASE_CRATE_MONUMENT));
+                            output.accept(new ItemStack(ModItems.BASE_CRATE_KEY));
                             output.accept(new ItemStack(com.noctolisium.noctoastral.blocks.ModBlocks.CUSTOM_CHRISTMAS_TREE));
                             output.accept(new ItemStack(com.noctolisium.noctoastral.blocks.ModBlocks.FROST_STREET_LANTERN));
                             output.accept(new ItemStack(com.noctolisium.noctoastral.blocks.ModBlocks.CHRISTMAS_STOCKING));
